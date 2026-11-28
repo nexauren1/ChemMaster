@@ -672,7 +672,319 @@ class ReactionPredictor {
       ],
       note: 'Com quantidades diferentes de base podem formar-se sais ácidos, como NaH₂PO₄ ou Na₂HPO₄.',
     ),
+,
 
+    _ReactionRule(
+      reactants: ['Cl2', 'H2O'], products: ['HCl', 'HClO'],
+      title: 'Cloro + água', type: 'Desproporcionamento • halogéneo + água',
+      summary: 'A reacção reversível do cloro com água é representada pela formação de ácido clorídrico e ácido hipocloroso.',
+      explanation: [
+        'O cloro molecular reage reversivelmente com água.',
+        'Parte do cloro é reduzida a cloreto e parte é oxidada a hipoclorito/ácido hipocloroso.',
+        'A equação global simplificada é Cl₂ + H₂O ⇌ HCl + HClO.',
+      ],
+      note: 'A composição de uma solução de cloro depende do pH e das condições. Cloro é um gás tóxico; esta reacção é apenas para estudo teórico.',
+    ),
+    _ReactionRule(
+      reactants: ['Cl2', 'NaOH'], products: ['NaCl', 'NaClO', 'H2O'],
+      title: 'Cloro + hidróxido de sódio', type: 'Desproporcionamento • reacção redox',
+      summary: 'Em condições apropriadas, formam-se cloreto e hipoclorito de sódio.',
+      explanation: [
+        'O cloro sofre simultaneamente oxidação e redução.',
+        'O sódio forma sais com os aniões cloreto e hipoclorito.',
+        'A equação equilibrada é Cl₂ + 2NaOH → NaCl + NaClO + H₂O.',
+      ],
+      note: 'Os produtos dependem da temperatura e da concentração da base. Não mistures lixívia com ácidos ou outros produtos de limpeza.',
+    ),
+    _ReactionRule(
+      reactants: ['SO2', 'O2'], products: ['SO3'],
+      title: 'Oxidação do dióxido de enxofre', type: 'Síntese • oxidação',
+      summary: 'O dióxido de enxofre pode oxidar-se a trióxido de enxofre.',
+      explanation: [
+        'O enxofre passa do número de oxidação +4 em SO₂ para +6 em SO₃.',
+        'O oxigénio molecular é o agente oxidante.',
+        'A equação equilibrada é 2SO₂ + O₂ → 2SO₃.',
+      ],
+      note: 'A velocidade industrial é aumentada por catalisador e condições controladas. SO₂ e SO₃ são gases irritantes/tóxicos.',
+    ),
+    _ReactionRule(
+      reactants: ['K', 'S'], products: ['K2S'],
+      title: 'Formação do sulfureto de potássio', type: 'Síntese • metal + enxofre',
+      summary: 'O potássio e o enxofre formam sulfureto de potássio.',
+      explanation: [
+        'O potássio forma iões K⁺ e o enxofre forma iões sulfureto S²⁻.',
+        'São necessários dois iões K⁺ para equilibrar a carga de S²⁻.',
+        'A equação equilibrada é 2K + S → K₂S.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['Zn', 'S8'], products: ['ZnS'],
+      title: 'Formação do sulfureto de zinco', type: 'Síntese • metal + enxofre',
+      summary: 'O zinco e o enxofre formam sulfureto de zinco.',
+      explanation: [
+        'O zinco forma Zn²⁺ e o enxofre forma S²⁻ no composto.',
+        'A unidade fórmula é ZnS.',
+        'Como o enxofre elementar é representado por S₈, a equação ajustada é 8Zn + S₈ → 8ZnS.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['H2SO4', 'Mg(OH)2'], products: ['MgSO4', 'H2O'],
+      title: 'Neutralização: ácido sulfúrico + hidróxido de magnésio', type: 'Neutralização ácido-base',
+      summary: 'Forma-se sulfato de magnésio e água.',
+      explanation: [
+        'O Mg(OH)₂ possui dois grupos hidróxido.',
+        'O H₂SO₄ fornece dois protões para formar água.',
+        'A equação equilibrada é H₂SO₄ + Mg(OH)₂ → MgSO₄ + 2H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['H2SO4', 'Ba(OH)2'], products: ['BaSO4', 'H2O'],
+      title: 'Neutralização e precipitação: ácido sulfúrico + hidróxido de bário', type: 'Neutralização • precipitação',
+      summary: 'Forma-se sulfato de bário sólido e água.',
+      explanation: [
+        'H₂SO₄ fornece o anião sulfato SO₄²⁻ e Ba(OH)₂ fornece Ba²⁺.',
+        'Ba²⁺ e SO₄²⁻ formam BaSO₄, pouco solúvel.',
+        'A equação equilibrada é H₂SO₄ + Ba(OH)₂ → BaSO₄↓ + 2H₂O.',
+      ],
+      note: 'Compostos solúveis de bário podem ser tóxicos. O exemplo é teórico e não é uma instrução experimental.',
+    ),
+    _ReactionRule(
+      reactants: ['H2SO4', 'BaCl2'], products: ['BaSO4', 'HCl'],
+      title: 'Precipitação do sulfato de bário com ácido sulfúrico', type: 'Dupla troca • precipitação',
+      summary: 'Forma-se sulfato de bário pouco solúvel e ácido clorídrico.',
+      explanation: [
+        'Os iões Ba²⁺ e SO₄²⁻ formam o precipitado BaSO₄.',
+        'Os iões H⁺ e Cl⁻ permanecem em solução como HCl.',
+        'A equação equilibrada é H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl.',
+      ],
+      note: 'Os sais solúveis de bário são tóxicos; esta é uma reacção de estudo sobre precipitação.',
+    ),
+    _ReactionRule(
+      reactants: ['K2CO3', 'H2SO4'], products: ['K2SO4', 'CO2', 'H2O'],
+      title: 'Carbonato de potássio + ácido sulfúrico', type: 'Ácido + carbonato',
+      summary: 'Forma-se sulfato de potássio, dióxido de carbono e água.',
+      explanation: [
+        'O carbonato reage com os protões do ácido e forma ácido carbónico de modo transitório.',
+        'O ácido carbónico decompõe-se em CO₂ e água.',
+        'A equação global equilibrada é K₂CO₃ + H₂SO₄ → K₂SO₄ + CO₂ + H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['Na2SO3', 'H2SO4'], products: ['Na2SO4', 'SO2', 'H2O'],
+      title: 'Sulfito de sódio + ácido sulfúrico', type: 'Ácido + sulfito',
+      summary: 'Forma-se sulfato de sódio, dióxido de enxofre e água.',
+      explanation: [
+        'O sulfito é protonado pelo ácido.',
+        'Forma-se dióxido de enxofre e água; o sódio fica associado ao sulfato.',
+        'A equação equilibrada é Na₂SO₃ + H₂SO₄ → Na₂SO₄ + SO₂ + H₂O.',
+      ],
+      note: 'SO₂ é um gás tóxico e irritante. Esta representação é apenas para aprendizagem.',
+    ),
+    _ReactionRule(
+      reactants: ['Zn', 'H2SO4'], products: ['ZnSO4', 'H2'],
+      title: 'Zinco + ácido sulfúrico diluído', type: 'Deslocamento simples',
+      summary: 'Forma-se sulfato de zinco e hidrogénio.',
+      explanation: [
+        'O zinco é mais reactivo que o hidrogénio e desloca-o do ácido diluído.',
+        'O zinco forma Zn²⁺ e combina-se com o anião sulfato.',
+        'A equação equilibrada é Zn + H₂SO₄ → ZnSO₄ + H₂.',
+      ],
+      note: 'Pode libertar-se hidrogénio inflamável. A reacção de metais com ácidos deve ser estudada apenas em contexto laboratorial supervisionado.',
+    ),
+    _ReactionRule(
+      reactants: ['HNO3', 'Mg(OH)2'], products: ['Mg(NO3)2', 'H2O'],
+      title: 'Neutralização: ácido nítrico + hidróxido de magnésio', type: 'Neutralização ácido-base',
+      summary: 'Forma-se nitrato de magnésio e água.',
+      explanation: [
+        'Mg(OH)₂ tem dois grupos OH⁻.',
+        'São necessárias duas moléculas de HNO₃ para neutralizar os dois grupos.',
+        'A equação equilibrada é 2HNO₃ + Mg(OH)₂ → Mg(NO₃)₂ + 2H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['HNO3', 'CaO'], products: ['Ca(NO3)2', 'H2O'],
+      title: 'Ácido nítrico + óxido de cálcio', type: 'Ácido + óxido básico',
+      summary: 'Forma-se nitrato de cálcio e água.',
+      explanation: [
+        'CaO é um óxido básico.',
+        'O ácido reage com o óxido e forma o sal nitrato de cálcio e água.',
+        'A equação equilibrada é 2HNO₃ + CaO → Ca(NO₃)₂ + H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['HNO3', 'Al2O3'], products: ['Al(NO3)3', 'H2O'],
+      title: 'Ácido nítrico + óxido de alumínio', type: 'Ácido + óxido anfótero',
+      summary: 'Forma-se nitrato de alumínio e água.',
+      explanation: [
+        'O Al₂O₃ é um óxido anfótero e pode reagir com ácidos.',
+        'O alumínio forma Al³⁺ e o anião nitrato é NO₃⁻.',
+        'A equação equilibrada é 6HNO₃ + Al₂O₃ → 2Al(NO₃)₃ + 3H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['HNO3', 'NH4OH'], products: ['NH4NO3', 'H2O'],
+      title: 'Neutralização: ácido nítrico + hidróxido de amónio', type: 'Neutralização ácido-base',
+      summary: 'Forma-se nitrato de amónio e água.',
+      explanation: [
+        'O ácido nítrico fornece H⁺ e o hidróxido de amónio representa a base em solução aquosa.',
+        'O catião amónio combina-se com o anião nitrato.',
+        'A equação global equilibrada é HNO₃ + NH₄OH → NH₄NO₃ + H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['NH3', 'H2SO4'], products: ['(NH4)2SO4'],
+      title: 'Formação do sulfato de amónio', type: 'Reacção ácido-base',
+      summary: 'O amoníaco reage com ácido sulfúrico para formar sulfato de amónio.',
+      explanation: [
+        'Cada molécula de NH₃ aceita um protão e forma NH₄⁺.',
+        'O anião SO₄²⁻ combina-se com dois iões amónio.',
+        'A equação equilibrada é 2NH₃ + H₂SO₄ → (NH₄)₂SO₄.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['NO', 'O2'], products: ['NO2'],
+      title: 'Oxidação do monóxido de nitrogénio', type: 'Oxidação',
+      summary: 'O monóxido de nitrogénio reage com oxigénio e forma dióxido de nitrogénio.',
+      explanation: [
+        'O nitrogénio passa de Nox +2 em NO para +4 em NO₂.',
+        'O oxigénio molecular participa como agente oxidante.',
+        'A equação equilibrada é 2NO + O₂ → 2NO₂.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['NO2', 'H2O'], products: ['HNO3', 'HNO2'],
+      title: 'Dióxido de nitrogénio + água', type: 'Reacção de óxido ácido com água',
+      summary: 'Uma representação global forma ácido nítrico e ácido nitroso.',
+      explanation: [
+        'O NO₂ é um óxido de nitrogénio que reage com água.',
+        'O modelo escolar representa a formação de HNO₃ e HNO₂.',
+        'A equação equilibrada é 2NO₂ + H₂O → HNO₃ + HNO₂.',
+      ],
+      note: 'As reacções atmosféricas do NO₂ são mais complexas e dependem de outras espécies e condições.',
+    ),
+    _ReactionRule(
+      reactants: ['Fe', 'Cl2'], products: ['FeCl3'],
+      title: 'Formação do cloreto de ferro (III)', type: 'Síntese • metal + halogéneo',
+      summary: 'O ferro reage com cloro formando cloreto de ferro (III).',
+      explanation: [
+        'Neste exemplo, o ferro é oxidado a Fe³⁺.',
+        'O cloro molecular é reduzido a Cl⁻.',
+        'A equação equilibrada é 2Fe + 3Cl₂ → 2FeCl₃.',
+      ],
+      note: 'O cloro é tóxico e a reacção é muito energética; exemplo apenas teórico.',
+    ),
+    _ReactionRule(
+      reactants: ['AgNO3', 'KBr'], products: ['AgBr', 'KNO3'],
+      title: 'Precipitação do brometo de prata', type: 'Dupla troca • precipitação',
+      summary: 'Forma-se brometo de prata, um precipitado creme/pálido, e nitrato de potássio.',
+      explanation: [
+        'Ag⁺ combina-se com Br⁻ e forma AgBr, pouco solúvel.',
+        'K⁺ e NO₃⁻ permanecem em solução como KNO₃.',
+        'A equação está equilibrada com coeficientes 1.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['AgNO3', 'KI'], products: ['AgI', 'KNO3'],
+      title: 'Precipitação do iodeto de prata', type: 'Dupla troca • precipitação',
+      summary: 'Forma-se iodeto de prata, um precipitado amarelo, e nitrato de potássio.',
+      explanation: [
+        'Ag⁺ combina-se com I⁻ e forma AgI, muito pouco solúvel.',
+        'K⁺ e NO₃⁻ permanecem em solução.',
+        'A equação está equilibrada com coeficientes 1.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['Na2O', 'CO2'], products: ['Na2CO3'],
+      title: 'Óxido de sódio + dióxido de carbono', type: 'Óxido básico + óxido ácido',
+      summary: 'Forma-se carbonato de sódio.',
+      explanation: [
+        'Na₂O é um óxido básico e CO₂ é um óxido ácido.',
+        'A combinação forma o sal carbonato de sódio.',
+        'Na₂O + CO₂ → Na₂CO₃ conserva todos os átomos.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['CaO', 'CO2'], products: ['CaCO3'],
+      title: 'Óxido de cálcio + dióxido de carbono', type: 'Óxido básico + óxido ácido',
+      summary: 'Forma-se carbonato de cálcio.',
+      explanation: [
+        'CaO é um óxido básico e CO₂ é um óxido ácido.',
+        'Os óxidos combinam-se para formar carbonato de cálcio.',
+        'CaO + CO₂ → CaCO₃ está equilibrada.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['Na2O', 'HCl'], products: ['NaCl', 'H2O'],
+      title: 'Óxido de sódio + ácido clorídrico', type: 'Ácido + óxido básico',
+      summary: 'Forma-se cloreto de sódio e água.',
+      explanation: [
+        'Na₂O é um óxido básico.',
+        'O ácido neutraliza o óxido formando sal e água.',
+        'A equação equilibrada é Na₂O + 2HCl → 2NaCl + H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['MgO', 'HCl'], products: ['MgCl2', 'H2O'],
+      title: 'Óxido de magnésio + ácido clorídrico', type: 'Ácido + óxido básico',
+      summary: 'Forma-se cloreto de magnésio e água.',
+      explanation: [
+        'MgO é um óxido básico.',
+        'O ácido clorídrico reage com o óxido para formar sal e água.',
+        'A equação equilibrada é MgO + 2HCl → MgCl₂ + H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['HCl', 'CaO'], products: ['CaCl2', 'H2O'],
+      title: 'Ácido clorídrico + óxido de cálcio', type: 'Ácido + óxido básico',
+      summary: 'Forma-se cloreto de cálcio e água.',
+      explanation: [
+        'O CaO reage com o ácido e neutraliza a sua natureza básica.',
+        'O cálcio forma CaCl₂ e os H⁺ combinam-se com O²⁻ para formar água.',
+        'A equação equilibrada é CaO + 2HCl → CaCl₂ + H₂O.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['FeCl2', 'NaOH'], products: ['Fe(OH)2', 'NaCl'],
+      title: 'Precipitação do hidróxido de ferro (II)', type: 'Dupla troca • precipitação',
+      summary: 'Forma-se hidróxido de ferro (II), pouco solúvel, e cloreto de sódio.',
+      explanation: [
+        'Fe²⁺ combina-se com dois iões OH⁻ para formar Fe(OH)₂.',
+        'Na⁺ e Cl⁻ permanecem em solução como NaCl.',
+        'A equação equilibrada é FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['CuSO4', 'NaOH'], products: ['Cu(OH)2', 'Na2SO4'],
+      title: 'Precipitação do hidróxido de cobre (II)', type: 'Dupla troca • precipitação',
+      summary: 'Forma-se hidróxido de cobre (II), um precipitado azul, e sulfato de sódio.',
+      explanation: [
+        'Cu²⁺ combina-se com dois iões OH⁻ para formar Cu(OH)₂.',
+        'Na⁺ e SO₄²⁻ formam Na₂SO₄ em solução.',
+        'A equação equilibrada é CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄.',
+      ],
+    ),
+    _ReactionRule(
+      reactants: ['Pb(NO3)2', 'KI'], products: ['PbI2', 'KNO3'],
+      title: 'Precipitação do iodeto de chumbo (II)', type: 'Dupla troca • precipitação',
+      summary: 'Forma-se iodeto de chumbo (II), um precipitado amarelo, e nitrato de potássio.',
+      explanation: [
+        'Pb²⁺ combina-se com dois iões I⁻ para formar PbI₂.',
+        'Os iões K⁺ e NO₃⁻ permanecem em solução.',
+        'A equação equilibrada é Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃.',
+      ],
+      note: 'Compostos de chumbo são tóxicos. Exemplo apenas teórico.',
+    ),
+    _ReactionRule(
+      reactants: ['Pb(NO3)2', 'Na2SO4'], products: ['PbSO4', 'NaNO3'],
+      title: 'Precipitação do sulfato de chumbo (II)', type: 'Dupla troca • precipitação',
+      summary: 'Forma-se sulfato de chumbo (II), pouco solúvel, e nitrato de sódio.',
+      explanation: [
+        'Pb²⁺ combina-se com SO₄²⁻ e forma PbSO₄ pouco solúvel.',
+        'O sódio e o nitrato permanecem em solução.',
+        'A equação equilibrada é Pb(NO₃)₂ + Na₂SO₄ → PbSO₄↓ + 2NaNO₃.',
+      ],
+      note: 'Compostos de chumbo são tóxicos. Exemplo apenas teórico.',
+    ),
   ];
 
   static String _fold(String value) => value
