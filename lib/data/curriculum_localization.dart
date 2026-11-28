@@ -58,7 +58,6 @@ const englishUnits = <String, String>{
 
   'I — Principais classes de compostos inorgânicos':'I — Main classes of inorganic compounds',
   'II — Estrutura atómica e tabela periódica':'II — Atomic structure and the periodic table',
-  'III — Ligação química':'III — Chemical bonding',
   'IV — Cloro e elementos do grupo VII da tabela periódica':'IV — Chlorine and Group 17 elements',
   'V — Enxofre e elementos do grupo VI da tabela periódica':'V — Sulfur and Group 16 elements',
   'VI — Nitrogénio e elementos do grupo V da tabela periódica':'VI — Nitrogen and Group 15 elements',
