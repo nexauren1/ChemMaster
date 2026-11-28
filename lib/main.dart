@@ -6,6 +6,7 @@ import 'widgets/chemical_picker.dart';
 import 'screens/reaction_workbench.dart';
 import 'screens/glossary_screen.dart';
 import 'screens/advanced_chemistry_screens.dart';
+import 'screens/isotope_explorer_screen.dart';
 import 'chemistry/formula_parser.dart';
 import 'data/curriculum.dart';
 import 'data/chemical_catalog.dart';
@@ -165,6 +166,7 @@ class HomeScreen extends StatelessWidget {
           _HomeCard(icon:Icons.functions,title:english?'Balance equation':'Equilibrar equação',detail:english?'Build both sides':'Construir os dois lados',onTap:()=>Navigator.push(context,neonRoute(const BalanceScreen()))),
           _HomeCard(icon:Icons.hub,title:english?'Atomic structure':'Estrutura atómica',detail:english?'Calculate Z, A and N':'Calcular Z, A e N',onTap:()=>Navigator.push(context,neonRoute(const AtomicStructureScreen()))),
           _HomeCard(icon:Icons.electric_bolt,title:english?'Electron configuration':'Distribuição electrónica',detail:english?'Shells and subshells':'Camadas e subníveis',onTap:()=>Navigator.push(context,neonRoute(const ElectronDistributionScreen()))),
+          _HomeCard(icon:Icons.bubble_chart,title:english?'Explore isotopes':'Explorar isótopos',detail:english?'Protons, neutrons and mass number':'Protões, neutrões e número de massa',onTap:()=>Navigator.push(context,neonRoute(const IsotopeExplorerScreen()))),
         ],
       ),
       const SizedBox(height:12),
@@ -174,6 +176,13 @@ class HomeScreen extends StatelessWidget {
         subtitle:Text(english?'118 elements, organized by family':'118 elementos, organizados por família'),
         trailing:const Icon(Icons.chevron_right),
         onTap:()=>Navigator.push(context,neonRoute(const PeriodicScreen())),
+      )),
+      Card(child:ListTile(
+        leading:const Icon(Icons.bubble_chart,color:cyan),
+        title:Text(english?'Discover isotopes':'Descobrir isótopos'),
+        subtitle:Text(english?'Calculate A, Z and neutrons':'Calcular A, Z e neutrões'),
+        trailing:const Icon(Icons.chevron_right),
+        onTap:()=>Navigator.push(context,neonRoute(const IsotopeExplorerScreen())),
       )),
       Card(child:ListTile(
         leading:const Icon(Icons.calculate,color:cyan),
@@ -322,6 +331,7 @@ class ToolsScreen extends StatelessWidget {
           _ToolTile(english?'Periodic table':'Tabela periódica',english?'118 elements by family':'118 elementos por família',Icons.grid_on,const PeriodicScreen()),
           _ToolTile(english?'Atomic structure':'Estrutura atómica',english?'Calculate Z, A, neutrons and particles':'Calcular Z, A, neutrões e partículas',Icons.hub,const AtomicStructureScreen()),
           _ToolTile(english?'Electron configuration':'Distribuição electrónica',english?'Electron configuration and shells':'Configuração electrónica e camadas',Icons.electric_bolt,const ElectronDistributionScreen()),
+          _ToolTile(english?'Isotope explorer':'Explorador de isótopos',english?'Find isotopes and calculate A, Z and N':'Descobrir isótopos e calcular A, Z e N',Icons.bubble_chart,const IsotopeExplorerScreen()),
         ],
       ),
       _LabSection(
