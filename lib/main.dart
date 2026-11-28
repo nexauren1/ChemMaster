@@ -5,6 +5,7 @@ import 'core/chem_language.dart';
 import 'widgets/chemical_picker.dart';
 import 'screens/reaction_workbench.dart';
 import 'screens/glossary_screen.dart';
+import 'screens/sources_screen.dart';
 import 'screens/advanced_chemistry_screens.dart';
 import 'screens/isotope_explorer_screen.dart';
 import 'chemistry/formula_parser.dart';
@@ -1357,9 +1358,16 @@ class SettingsScreen extends StatelessWidget {
               :'Com visão de expansão para estudantes e professores de todo o mundo.'),
         ),
         ListTile(
+          leading:const Icon(Icons.menu_book_outlined,color:cyan),
+          title:Text(english?'Sources and scientific review':'Fontes e revisão científica'),
+          subtitle:Text(english?'School textbooks and scientific references':'Manuais escolares e referências científicas'),
+          trailing:const Icon(Icons.chevron_right),
+          onTap:()=>Navigator.push(context,neonRoute(const SourcesScreen())),
+        ),
+        ListTile(
           leading:const Icon(Icons.info_outline,color:cyan),
-          title:Text(english?'Version 1.0.0':'Versão 1.0.0'),
-          subtitle:Text(english?'Chemistry learning platform':'Plataforma de aprendizagem de Química'),
+          title:Text(english?'Beta 0.2.0 • Release candidate':'Beta 0.2.0 • Candidata a lançamento'),
+          subtitle:Text(english?'In active testing; not yet a public release':'Em testes; ainda não é uma versão pública'),
         ),
       ]),
     ]);
