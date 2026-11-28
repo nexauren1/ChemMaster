@@ -22,6 +22,9 @@ void main() {
           isTrue,
           reason: '${result.title}: ${result.equation}',
         );
+        final english = localizedReactionText(result, true);
+        expect(english.title, isNot(result.title),
+            reason: 'Missing English title for ${result.title}');
       }
     });
 
@@ -31,9 +34,16 @@ void main() {
         ...periodicElements.map((element) => element.symbol),
       };
       for (final combination in ReactionPredictor.curatedReactantSets) {
+        final prediction = ReactionPredictor.predict(combination)!;
         for (final formula in combination.split(' + ')) {
           expect(selectable, contains(formula), reason: 'Missing reactant $formula');
           expect(FormulaParser.parse(formula), isNotEmpty);
+        }
+        final productSide = prediction.equation.split('→').last;
+        for (final term in productSide.split('+')) {
+          final formula = term.trim().replaceFirst(RegExp(r'^\\d+\\s*'), '');
+          final parsed = FormulaParser.parse(formula);
+          expect(parsed, isNotEmpty, reason: 'Invalid product formula $formula');
         }
       }
     });
