@@ -16,6 +16,7 @@ class IsotopeExplorerScreen extends StatefulWidget {
 class _IsotopeExplorerScreenState extends State<IsotopeExplorerScreen> {
   ChemicalElement _element = periodicElements[5];
   late final TextEditingController _massNumber;
+  bool _calculateAFromNeutrons = false;
   bool get _english => isEnglish(context);
 
   @override
@@ -37,6 +38,17 @@ class _IsotopeExplorerScreenState extends State<IsotopeExplorerScreen> {
     return value < element.number ? element.number : value;
   }
 
+  void _switchCalculationMode(bool calculateAFromNeutrons) {
+    final entered = int.tryParse(_massNumber.text.trim()) ?? _suggestedMass(_element);
+    final massNumber = _calculateAFromNeutrons ? _element.number + entered : entered;
+    setState(() {
+      _calculateAFromNeutrons = calculateAFromNeutrons;
+      _massNumber.text = calculateAFromNeutrons
+          ? (massNumber - _element.number).toString()
+          : massNumber.toString();
+    });
+  }
+
   Future<void> _pickElement() async {
     final item = await ChemicalPicker.show(
       context,
@@ -47,22 +59,30 @@ class _IsotopeExplorerScreenState extends State<IsotopeExplorerScreen> {
     final next = periodicElements.firstWhere((e) => e.symbol == item.elementSymbol);
     setState(() {
       _element = next;
-      _massNumber.text = _suggestedMass(next).toString();
+      final suggestedMass = _suggestedMass(next);
+      _massNumber.text = _calculateAFromNeutrons
+          ? (suggestedMass - next.number).toString()
+          : suggestedMass.toString();
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final a = int.tryParse(_massNumber.text.trim());
+    final entered = int.tryParse(_massNumber.text.trim());
+    final massNumber = entered == null
+        ? null
+        : (_calculateAFromNeutrons ? _element.number + entered : entered);
     IsotopeResult? result;
     String? error;
-    if (a == null || a < _element.number) {
-      error = _english
-          ? 'A must be a whole number equal to or greater than Z.'
-          : 'A deve ser um número inteiro igual ou superior a Z.';
+    if (entered == null || entered < 0 || massNumber == null || massNumber < _element.number) {
+      error = _calculateAFromNeutrons
+          ? (_english ? 'N must be a whole number equal to or greater than zero.'
+              : 'N deve ser um número inteiro igual ou superior a zero.')
+          : (_english ? 'A must be a whole number equal to or greater than Z.'
+              : 'A deve ser um número inteiro igual ou superior a Z.');
     } else {
-      result = IsotopeResult.calculate(atomicNumber: _element.number, massNumber: a);
+      result = IsotopeResult.calculate(atomicNumber: _element.number, massNumber: massNumber);
     }
     final records = isotopeCatalog[_element.symbol] ?? const <IsotopeRecord>[];
     final elementName = _english
@@ -150,20 +170,48 @@ class _IsotopeExplorerScreenState extends State<IsotopeExplorerScreen> {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  Text(_english ? '2 • Enter the mass number (A)' : '2 • Indica o número de massa (A)',
+                  Text(_english ? '2 • Choose the value you know' : '2 • Escolhe o valor que conheces',
                     style: const TextStyle(fontWeight: FontWeight.w900)),
                   const SizedBox(height: 8),
+                  SegmentedButton<bool>(
+                    segments: [
+                      ButtonSegment(
+                        value: false,
+                        icon: const Icon(Icons.calculate_outlined),
+                        label: Text(_english ? 'I know A' : 'Sei A'),
+                      ),
+                      ButtonSegment(
+                        value: true,
+                        icon: const Icon(Icons.add_circle_outline),
+                        label: Text(_english ? 'I know N' : 'Sei N'),
+                      ),
+                    ],
+                    selected: {_calculateAFromNeutrons},
+                    onSelectionChanged: (values) => _switchCalculationMode(values.first),
+                  ),
+                  const SizedBox(height: 12),
                   TextField(
                     controller: _massNumber,
                     keyboardType: TextInputType.number,
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
-                      labelText: _english ? 'Mass number A' : 'Número de massa A',
-                      helperText: _english ? 'Example: carbon-12 → A = 12' : 'Exemplo: carbono-12 → A = 12',
+                      labelText: _calculateAFromNeutrons
+                          ? (_english ? 'Neutron number N' : 'Número de neutrões N')
+                          : (_english ? 'Mass number A' : 'Número de massa A'),
+                      helperText: _calculateAFromNeutrons
+                          ? (_english ? 'A = Z + N; enter N to calculate A.'
+                              : 'A = Z + N; indica N para calcular A.')
+                          : (_english ? 'N = A − Z; enter A to calculate N.'
+                              : 'N = A − Z; indica A para calcular N.'),
                       prefixIcon: const Icon(Icons.numbers),
                       suffixIcon: IconButton(
                         tooltip: _english ? 'Use a common isotope' : 'Usar um isótopo comum',
-                        onPressed: () => setState(() => _massNumber.text = _suggestedMass(_element).toString()),
+                        onPressed: () => setState(() {
+                          final mass = _suggestedMass(_element);
+                          _massNumber.text = _calculateAFromNeutrons
+                              ? (mass - _element.number).toString()
+                              : mass.toString();
+                        }),
                         icon: const Icon(Icons.restart_alt),
                       ),
                     ),
@@ -235,13 +283,15 @@ class _IsotopeExplorerScreenState extends State<IsotopeExplorerScreen> {
             Card(child: Padding(
               padding: const EdgeInsets.all(15),
               child: Text(_english
-                ? 'This release includes examples for selected common elements. For another element, enter A above and the app will still calculate N.'
-                : 'Esta versão inclui exemplos de alguns elementos comuns. Para outro elemento, indica A acima e o aplicativo também calcula N.'),
+                ? 'This release includes examples for selected common elements. For another element, enter A or N above and the app will calculate the other value.'
+                : 'Esta versão inclui exemplos de alguns elementos comuns. Para outro elemento, indica A ou N acima e o aplicativo calcula o outro valor.'),
             ))
           else
             ...records.map((record) => Card(
               child: ListTile(
-                onTap: () => setState(() => _massNumber.text = record.massNumber.toString()),
+                onTap: () => setState(() => _massNumber.text = _calculateAFromNeutrons
+                    ? (record.massNumber - _element.number).toString()
+                    : record.massNumber.toString()),
                 leading: CircleAvatar(
                   backgroundColor: record.isStable ? const Color(0xFF168B71).withValues(alpha: .14) : Colors.orange.withValues(alpha: .16),
                   child: Text(record.massNumber.toString(), style: TextStyle(fontWeight: FontWeight.w900,
