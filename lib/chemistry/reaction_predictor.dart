@@ -659,7 +659,6 @@ class ReactionPredictor {
       ],
       note: 'Com quantidades diferentes de base podem formar-se sais ácidos, como NaH₂PO₄ ou Na₂HPO₄.',
     ),
-,
 
     _ReactionRule(
       reactants: ['Cl2', 'H2O'], products: ['HCl', 'HClO'],
