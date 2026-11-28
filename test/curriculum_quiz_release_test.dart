@@ -27,7 +27,7 @@ void main() {
       final grade10 = mozambiqueCurriculum.firstWhere((item) => item.grade == '10.ª classe');
       expect(grade10.units.length, 6);
       final allLessons = grade10.units.expand((unit) => unit.lessons).toList();
-      expect(allLessons.length, 26);
+      expect(allLessons.length, 27);
       expect(allLessons.every((lesson) => englishLessons.containsKey(lesson.id)), isTrue);
       expect(allLessons.any((lesson) => lesson.title.contains('Hidrocarbonetos')), isTrue);
       expect(allLessons.any((lesson) => lesson.title.contains('Fenóis')), isTrue);
