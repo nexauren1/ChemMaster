@@ -114,6 +114,7 @@ const List<ChemicalSpecies> commonSubstances = [
   ChemicalSpecies(id:'oxygen-gas',formula:'O2',namePt:'Oxigénio molecular',nameEn:'Oxygen gas',detailPt:'Substância simples • gás diatómico',detailEn:'Elemental substance • diatomic gas',group:ChemicalGroup.simpleSubstances),
   ChemicalSpecies(id:'nitrogen-gas',formula:'N2',namePt:'Azoto molecular',nameEn:'Nitrogen gas',detailPt:'Substância simples • gás diatómico',detailEn:'Elemental substance • diatomic gas',group:ChemicalGroup.simpleSubstances),
   ChemicalSpecies(id:'chlorine-gas',formula:'Cl2',namePt:'Cloro molecular',nameEn:'Chlorine gas',detailPt:'Substância simples • gás diatómico',detailEn:'Elemental substance • diatomic gas',group:ChemicalGroup.simpleSubstances),
+  ChemicalSpecies(id:'sulfur-molecular',formula:'S8',namePt:'Enxofre molecular (S₈)',nameEn:'Molecular sulfur (S₈)',detailPt:'Substância simples • forma molecular comum',detailEn:'Elemental substance • common molecular form',group:ChemicalGroup.simpleSubstances),
   ChemicalSpecies(id:'hydrogen-peroxide',formula:'H2O2',namePt:'Peróxido de hidrogénio',nameEn:'Hydrogen peroxide',detailPt:'Peróxido',detailEn:'Peroxide',group:ChemicalGroup.otherCompounds),
   ChemicalSpecies(id:'carbon-dioxide',formula:'CO2',namePt:'Dióxido de carbono',nameEn:'Carbon dioxide',detailPt:'Óxido não metálico',detailEn:'Non-metal oxide',group:ChemicalGroup.oxides),
   ChemicalSpecies(id:'carbon-monoxide',formula:'CO',namePt:'Monóxido de carbono',nameEn:'Carbon monoxide',detailPt:'Óxido não metálico',detailEn:'Non-metal oxide',group:ChemicalGroup.oxides),
