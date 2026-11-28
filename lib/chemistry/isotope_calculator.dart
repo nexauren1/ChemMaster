@@ -31,7 +31,18 @@ class IsotopeResult {
     );
   }
 
-  String notation(String symbol) => '${massNumber}_${atomicNumber}$symbol';
+  static const _superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  static const _subscripts = '₀₁₂₃₄₅₆₇₈₉';
+
+  static String _mapDigits(int value, String alphabet) {
+    return value.toString().split('').map((digit) {
+      return alphabet[int.parse(digit)];
+    }).join();
+  }
+
+  /// Standard nuclide notation, for example ³⁵₁₇Cl.
+  String notation(String symbol) =>
+      '${_mapDigits(massNumber, _superscripts)}${_mapDigits(atomicNumber, _subscripts)}$symbol';
 }
 
 class IsotopeRecord {
