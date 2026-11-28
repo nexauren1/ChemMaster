@@ -72,6 +72,44 @@ const englishQuiz = <String, QuizTranslation>{
   'q60': QuizTranslation('Benzene is classified as a(n):',['Ionic hydrocarbon','Aromatic hydrocarbon','Saturated aliphatic hydrocarbon','Compound with a hydroxyl group'],'Benzene is the best-known introductory example of an aromatic hydrocarbon.'),
 };
 
+
+const englishQuizUnits = <String, String>{
+  'Estrutura da matéria':'Structure of matter',
+  'Reacções químicas':'Chemical reactions',
+  'Matéria e misturas':'Matter and mixtures',
+  'Estrutura atómica':'Atomic structure',
+  'Cálculos químicos':'Chemical calculations',
+  'Ligação química':'Chemical bonding',
+  'Neutralização':'Neutralisation',
+  'Nomenclatura':'Nomenclature',
+  'Hidrocarbonetos':'Hydrocarbons',
+  'Óxidos':'Oxides',
+  'Estequiometria':'Stoichiometry',
+  'Enxofre':'Sulfur',
+  'Química orgânica':'Organic Chemistry',
+  'Soluções':'Solutions',
+  'Termoquímica':'Thermochemistry',
+  'Cinética química':'Chemical kinetics',
+  'Equilíbrio químico':'Chemical equilibrium',
+  'Ácidos e bases':'Acids and bases',
+  'Electroquímica':'Electrochemistry',
+  'Estrutura atómica e isótopos':'Atomic structure and isotopes',
+  'Tabela periódica':'The periodic table',
+  'Cloro e halogéneos':'Chlorine and halogens',
+  'Oxidação-redução':'Oxidation-reduction',
+  'Quantidade de matéria':'Amount of substance',
+  'Enxofre e compostos':'Sulfur and its compounds',
+  'Nitrogénio e compostos':'Nitrogen and its compounds',
+  'Carbono e grupo IVA':'Carbon and Group 14',
+  'Fórmulas e cadeias carbónicas':'Formulas and carbon chains',
+  'Álcoois e fenóis':'Alcohols and phenols',
+  'Aldeídos e cetonas':'Aldehydes and ketones',
+  'Ácidos carboxílicos e ésteres':'Carboxylic acids and esters',
+};
+
+String localizedQuizUnit(String unit, bool english) =>
+    english ? (englishQuizUnits[unit] ?? unit) : unit;
+
 QuizQuestion localizedQuizQuestion(QuizQuestion question, bool english) {
   if (!english) return question;
   final translation = englishQuiz[question.id];
