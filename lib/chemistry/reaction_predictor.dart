@@ -333,19 +333,6 @@ class ReactionPredictor {
       note: 'A reacção pode libertar hidrogénio inflamável. Não a realizes experimentalmente.',
     ),
     _ReactionRule(
-      reactants: ['Na', 'Cl2'],
-      products: ['NaCl'],
-      title: 'Formação do cloreto de sódio',
-      type: 'Síntese • metal + halogéneo',
-      summary: 'O sódio e o cloro formam cloreto de sódio (NaCl).',
-      explanation: [
-        'O sódio forma iões Na⁺ e o cloro forma iões Cl⁻.',
-        'As cargas equilibram-se na proporção 1:1, formando NaCl.',
-        'Como o cloro elementar é diatómico (Cl₂), a equação usa 2Na e 2NaCl.',
-      ],
-      note: 'A reacção directa é muito energética. Este é um exemplo teórico, não uma experiência para fazer em casa.',
-    ),
-    _ReactionRule(
       reactants: ['K', 'Cl2'],
       products: ['KCl'],
       title: 'Formação do cloreto de potássio',
@@ -708,13 +695,13 @@ class ReactionPredictor {
       note: 'A velocidade industrial é aumentada por catalisador e condições controladas. SO₂ e SO₃ são gases irritantes/tóxicos.',
     ),
     _ReactionRule(
-      reactants: ['K', 'S'], products: ['K2S'],
+      reactants: ['K', 'S8'], products: ['K2S'],
       title: 'Formação do sulfureto de potássio', type: 'Síntese • metal + enxofre',
       summary: 'O potássio e o enxofre formam sulfureto de potássio.',
       explanation: [
         'O potássio forma iões K⁺ e o enxofre forma iões sulfureto S²⁻.',
         'São necessários dois iões K⁺ para equilibrar a carga de S²⁻.',
-        'A equação equilibrada é 2K + S → K₂S.',
+        'A equação equilibrada é 16K + S₈ → 8K₂S, respeitando a forma molecular do enxofre elementar.',
       ],
     ),
     _ReactionRule(
@@ -986,6 +973,12 @@ class ReactionPredictor {
       note: 'Compostos de chumbo são tóxicos. Exemplo apenas teórico.',
     ),
   ];
+
+  /// Reactant combinations covered by the curated offline library.
+  /// Exposed so automated tests can verify every supported prediction.
+  static List<String> get curatedReactantSets => _rules
+      .map((rule) => rule.reactants.join(' + '))
+      .toList(growable: false);
 
   static String _fold(String value) => value
       .toLowerCase()
