@@ -652,128 +652,534 @@ class _NameCard extends StatelessWidget {
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
-  @override State<QuizScreen> createState()=>_QuizScreenState();
+  @override
+  State<QuizScreen> createState() => _QuizScreenState();
 }
-class _QuizScreenState extends State<QuizScreen>{
-  String grade='Todas';
-  int index=0,score=0;
-  int? selected;
-  bool answered=false,finished=false;
-  bool get _english=>isEnglish(context);
 
-  List<QuizQuestion> get questions {
-    final base=quizBank.where((q)=>grade=='Todas'||q.grade==grade).toList();
-    return base.map((q)=>localizedQuizQuestion(q,_english)).toList();
+class _QuizScreenState extends State<QuizScreen> {
+  String grade = 'Todas';
+  String topic = 'Todos os tópicos';
+  bool examMode = false;
+  bool active = false;
+  bool finished = false;
+  bool checked = false;
+  int index = 0;
+  int? selected;
+  List<QuizQuestion> session = [];
+  List<int?> answers = [];
+
+  bool get _english => isEnglish(context);
+  int get _score => List.generate(session.length, (i) {
+    return answers[i] == session[i].answer ? 1 : 0;
+  }).fold(0, (a, b) => a + b);
+
+  List<QuizQuestion> get _pool => quizBank.where((q) {
+    final gradeMatch = grade == 'Todas' || q.grade == grade;
+    final topicMatch = topic == 'Todos os tópicos' || q.unit == topic;
+    return gradeMatch && topicMatch;
+  }).toList();
+
+  List<String> get _topics {
+    final values = quizBank
+        .where((q) => grade == 'Todas' || q.grade == grade)
+        .map((q) => q.unit)
+        .toSet()
+        .toList()
+      ..sort();
+    return ['Todos os tópicos', ...values];
   }
 
-  void next(){
-    if(selected==null)return;
-    final q=questions[index];
-    if(!answered){
-      if(selected==q.answer)score++;
-      setState(() { answered=true; });
+  List<QuizQuestion> get _localizedSession =>
+      session.map((q) => localizedQuizQuestion(q, _english)).toList();
+
+  void _startRound() {
+    final pool = _pool..shuffle();
+    if (pool.isEmpty) return;
+    final count = examMode ? 20 : 10;
+    setState(() {
+      session = pool.take(count < pool.length ? count : pool.length).toList();
+      answers = List<int?>.filled(session.length, null);
+      index = 0;
+      selected = null;
+      checked = false;
+      active = true;
+      finished = false;
+    });
+  }
+
+  void _finishRound() {
+    setState(() {
+      active = false;
+      finished = true;
+    });
+    ProgressStore.saveQuiz(
+      'quiz-$grade-$topic-${examMode ? 'exam' : 'practice'}',
+      _score,
+      session.length,
+    );
+  }
+
+  void _advance() {
+    if (index + 1 >= session.length) {
+      _finishRound();
       return;
     }
-    if(index+1>=questions.length){
-      setState(() { finished=true; });
-      ProgressStore.saveQuiz('quiz-'+grade,score,questions.length);
-    } else {
-      setState(() { index++; selected=null; answered=false; });
+    setState(() {
+      index++;
+      selected = null;
+      checked = false;
+    });
+  }
+
+  void _submit() {
+    if (examMode) {
+      answers[index] = selected;
+      if (index + 1 >= session.length) {
+        _finishRound();
+      } else {
+        _advance();
+      }
+      return;
     }
+    if (!checked) {
+      if (selected == null) return;
+      setState(() {
+        answers[index] = selected;
+        checked = true;
+      });
+      return;
+    }
+    _advance();
+  }
+
+  void _resetToSetup() {
+    setState(() {
+      active = false;
+      finished = false;
+      session = [];
+      answers = [];
+      index = 0;
+      selected = null;
+      checked = false;
+    });
+  }
+
+  Widget _modeCard({
+    required String title,
+    required String description,
+    required IconData icon,
+    required bool selectedMode,
+    required VoidCallback onTap,
+  }) {
+    final scheme = Theme.of(context).colorScheme;
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.all(13),
+          decoration: BoxDecoration(
+            color: selectedMode
+                ? scheme.primary.withValues(alpha: .13)
+                : scheme.surfaceContainerHighest.withValues(alpha: .55),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: selectedMode ? scheme.primary : scheme.outlineVariant,
+              width: selectedMode ? 1.7 : 1,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, color: selectedMode ? scheme.primary : scheme.onSurfaceVariant, size: 26),
+              const SizedBox(height: 9),
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
+              const SizedBox(height: 5),
+              Text(description, style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant, height: 1.35)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _setupView(BuildContext context) {
+    final english = _english;
+    final scheme = Theme.of(context).colorScheme;
+    final options = ['Todas','7.ª classe','8.ª classe','9.ª classe','10.ª classe','11.ª classe','12.ª classe'];
+    final count = _pool.length;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 30),
+      children: [
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF087BFF), Color(0xFF3B197C), Color(0xFF071A3A)],
+            ),
+            boxShadow: [BoxShadow(color: scheme.primary.withValues(alpha: .22), blurRadius: 22, offset: const Offset(0, 8))],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [
+                const Icon(Icons.bolt, color: Colors.amber, size: 27),
+                const SizedBox(width: 8),
+                Text(english ? 'CHEMISTRY CHALLENGE' : 'DESAFIO DE QUÍMICA',
+                  style: const TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.4)),
+              ]),
+              const SizedBox(height: 14),
+              Text(english ? 'Think. Choose. Understand.' : 'Pensa. Escolhe. Compreende.',
+                style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w900, height: 1.1)),
+              const SizedBox(height: 8),
+              Text(english
+                ? 'Practice with feedback or test yourself under exam conditions. Every answer teaches you something.'
+                : 'Treina com explicações ou testa os teus conhecimentos em modo de prova. Cada resposta serve para aprender.',
+                style: const TextStyle(color: Colors.white70, height: 1.4)),
+              const SizedBox(height: 14),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                _QuizStat(label: english ? 'QUESTIONS' : 'QUESTÕES', value: quizBank.length.toString()),
+                _QuizStat(label: english ? 'GRADES' : 'CLASSES', value: '6'),
+                _QuizStat(label: english ? 'MODES' : 'MODOS', value: '2'),
+              ]),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        Text(english ? 'Build your challenge' : 'Configura o teu desafio',
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 10),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(children: [
+              DropdownButtonFormField<String>(
+                initialValue: grade,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: english ? 'School grade' : 'Classe',
+                  prefixIcon: const Icon(Icons.school_outlined),
+                ),
+                items: options.map((value) => DropdownMenuItem(
+                  value: value,
+                  child: Text(value == 'Todas' ? (english ? 'All grades' : 'Todas as classes') : localizedGrade(value, english)),
+                )).toList(),
+                onChanged: (value) => setState(() {
+                  grade = value ?? 'Todas';
+                  topic = 'Todos os tópicos';
+                }),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String>(
+                initialValue: topic,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: english ? 'Topic' : 'Tema',
+                  prefixIcon: const Icon(Icons.category_outlined),
+                ),
+                items: _topics.map((value) => DropdownMenuItem(
+                  value: value,
+                  child: Text(value == 'Todos os tópicos' ? (english ? 'All topics' : 'Todos os tópicos') : localizedQuizUnit(value, english)),
+                )).toList(),
+                onChanged: (value) => setState(() => topic = value ?? 'Todos os tópicos'),
+              ),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 15),
+        Text(english ? 'Choose a mode' : 'Escolhe o modo',
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 9),
+        Row(children: [
+          _modeCard(
+            title: english ? 'Guided training' : 'Treino orientado',
+            description: english ? 'Instant feedback, explanations and 10 questions.' : 'Correcção imediata, explicações e 10 questões.',
+            icon: Icons.psychology_alt_outlined,
+            selectedMode: !examMode,
+            onTap: () => setState(() => examMode = false),
+          ),
+          const SizedBox(width: 9),
+          _modeCard(
+            title: english ? 'Exam mode' : 'Modo prova',
+            description: english ? '20 questions, no hints until the end.' : '20 questões, sem dicas até ao resultado.',
+            icon: Icons.timer_outlined,
+            selectedMode: examMode,
+            onTap: () => setState(() => examMode = true),
+          ),
+        ]),
+        const SizedBox(height: 14),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(children: [
+              Icon(Icons.filter_alt_outlined, color: scheme.primary),
+              const SizedBox(width: 10),
+              Expanded(child: Text(
+                english
+                  ? '$count questions match your selection. The round will use up to ${examMode ? 20 : 10} questions.'
+                  : '$count questões correspondem à selecção. A ronda terá até ${examMode ? 20 : 10} questões.',
+                style: const TextStyle(height: 1.4),
+              )),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: count == 0 ? null : _startRound,
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(english ? 'Start challenge' : 'Começar desafio'),
+        ),
+        const SizedBox(height: 9),
+        Text(english
+          ? 'Questions are shuffled for every round. In guided training, you receive an explanation after each answer. In exam mode, review comes at the end.'
+          : 'As perguntas são baralhadas em cada ronda. No treino orientado, recebes uma explicação após cada resposta. No modo prova, a revisão aparece no final.',
+          style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant, height: 1.4)),
+      ],
+    );
+  }
+
+  Widget _questionView(BuildContext context) {
+    final english = _english;
+    final scheme = Theme.of(context).colorScheme;
+    final questions = _localizedSession;
+    final question = questions[index];
+    final currentAnswer = answers[index];
+    final progress = (index + 1) / session.length;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+      children: [
+        Row(children: [
+          IconButton(onPressed: _resetToSetup, icon: const Icon(Icons.close)),
+          Expanded(child: Text(english ? 'CHEMISTRY CHALLENGE' : 'DESAFIO DE QUÍMICA',
+            style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w900, letterSpacing: 1.2, fontSize: 10))),
+          Text('${index + 1} / ${session.length}', style: const TextStyle(fontWeight: FontWeight.w900)),
+        ]),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: LinearProgressIndicator(value: progress, minHeight: 8),
+        ),
+        const SizedBox(height: 17),
+        Container(
+          padding: const EdgeInsets.all(13),
+          decoration: BoxDecoration(
+            color: scheme.primary.withValues(alpha: .08),
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: Row(children: [
+            Icon(examMode ? Icons.fact_check_outlined : Icons.school_outlined, color: scheme.primary),
+            const SizedBox(width: 9),
+            Expanded(child: Text(localizedGrade(question.grade, english) + ' • ' + localizedQuizUnit(question.unit, english),
+              style: TextStyle(fontWeight: FontWeight.w800, color: scheme.primary, fontSize: 12))),
+            if (!examMode)
+              Text(english ? 'Score: ' + _score.toString() : 'Pontos: ' + _score.toString(),
+                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 11)),
+          ]),
+        ),
+        const SizedBox(height: 15),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(english ? 'QUESTION ${index + 1}' : 'QUESTÃO ${index + 1}',
+                style: TextStyle(fontSize: 10, color: scheme.primary, letterSpacing: 1.3, fontWeight: FontWeight.w900)),
+              const SizedBox(height: 12),
+              Text(question.prompt, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, height: 1.3)),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 8),
+        ...List.generate(question.options.length, (i) {
+          final isSelected = selected == i;
+          final isCorrect = checked && i == question.answer;
+          final isWrong = checked && isSelected && i != question.answer;
+          final border = isCorrect ? Colors.green : isWrong ? Colors.red : isSelected ? scheme.primary : scheme.outlineVariant;
+          return Card(
+            margin: const EdgeInsets.symmetric(vertical: 5),
+            child: InkWell(
+              onTap: checked || examMode && currentAnswer != null
+                  ? null
+                  : () => setState(() => selected = i),
+              borderRadius: BorderRadius.circular(15),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 14),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), border: Border.all(color: border, width: isSelected || isCorrect ? 1.6 : 1)),
+                child: Row(children: [
+                  Container(
+                    width: 30, height: 30, alignment: Alignment.center,
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: border.withValues(alpha: .12)),
+                    child: Text(String.fromCharCode(65 + i), style: TextStyle(fontWeight: FontWeight.w900, color: border)),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(question.options[i], style: const TextStyle(fontWeight: FontWeight.w700, height: 1.3))),
+                  if (isCorrect) const Icon(Icons.check_circle, color: Colors.green)
+                  else if (isWrong) const Icon(Icons.cancel, color: Colors.red)
+                  else if (isSelected) Icon(Icons.radio_button_checked, color: scheme.primary),
+                ]),
+              ),
+            ),
+          );
+        }),
+        if (checked && !examMode)
+          Card(
+            color: (selected == question.answer ? Colors.green : Colors.red).withValues(alpha: .08),
+            child: Padding(
+              padding: const EdgeInsets.all(15),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Icon(selected == question.answer ? Icons.check_circle : Icons.lightbulb_outline,
+                    color: selected == question.answer ? Colors.green : Colors.orange),
+                  const SizedBox(width: 8),
+                  Text(selected == question.answer
+                    ? (english ? 'Correct answer' : 'Resposta correcta')
+                    : (english ? 'Learn from this one' : 'Aprende com esta resposta'),
+                    style: const TextStyle(fontWeight: FontWeight.w900)),
+                ]),
+                const SizedBox(height: 7),
+                Text(question.explanation, style: const TextStyle(height: 1.5)),
+              ]),
+            ),
+          ),
+        if (examMode)
+          Text(english
+            ? 'Exam mode: the explanations and correct answers appear only after you finish.'
+            : 'Modo prova: as explicações e as respostas certas só aparecem no final.',
+            style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
+        const SizedBox(height: 13),
+        FilledButton.icon(
+          onPressed: examMode ? _submit : (selected == null ? null : _submit),
+          icon: Icon(checked || examMode ? Icons.arrow_forward : Icons.check),
+          label: Text(examMode
+            ? (index + 1 == session.length
+              ? (english ? 'Finish exam' : 'Terminar prova')
+              : (english ? 'Save and continue' : 'Guardar e continuar'))
+            : (!checked
+              ? (english ? 'Check answer' : 'Confirmar resposta')
+              : (index + 1 == session.length
+                ? (english ? 'See results' : 'Ver resultado')
+                : (english ? 'Next question' : 'Próxima questão')))),
+        ),
+      ],
+    );
+  }
+
+  Widget _resultView(BuildContext context) {
+    final english = _english;
+    final scheme = Theme.of(context).colorScheme;
+    final score = _score;
+    final percent = session.isEmpty ? 0 : (score * 100 / session.length).round();
+    final missed = List.generate(session.length, (i) => i)
+        .where((i) => answers[i] != session[i].answer)
+        .toList();
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 30),
+      children: [
+        Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: const LinearGradient(colors: [Color(0xFF087BFF), Color(0xFF30206F), Color(0xFF091A3A)]),
+          ),
+          child: Column(children: [
+            Icon(percent >= 70 ? Icons.emoji_events : Icons.auto_awesome, size: 50, color: Colors.amber),
+            const SizedBox(height: 8),
+            Text(english ? 'Challenge complete' : 'Desafio concluído',
+              style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w800)),
+            Text('$score / ${session.length}',
+              style: const TextStyle(fontSize: 38, color: Colors.white, fontWeight: FontWeight.w900)),
+            Text('$percent%',
+              style: const TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 7),
+            Text(
+              percent >= 90
+                ? (english ? 'Excellent command of this round.' : 'Excelente domínio desta ronda.')
+                : percent >= 70
+                  ? (english ? 'Good work. Review the missed questions.' : 'Bom trabalho. Revê as questões falhadas.')
+                  : (english ? 'Keep practising. Understanding grows with feedback.' : 'Continua a treinar. A compreensão cresce com a revisão.'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white70, height: 1.4),
+            ),
+          ]),
+        ),
+        const SizedBox(height: 16),
+        Text(english ? 'Review and learn' : 'Rever e aprender',
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 8),
+        if (missed.isEmpty)
+          Card(child: ListTile(
+            leading: const Icon(Icons.verified, color: Colors.green),
+            title: Text(english ? 'Perfect round' : 'Ronda perfeita'),
+            subtitle: Text(english ? 'You answered every question correctly.' : 'Respondeste correctamente a todas as questões.'),
+          ))
+        else
+          ...missed.map((i) {
+            final q = localizedQuizQuestion(session[i], english);
+            final answer = answers[i];
+            return Card(
+              child: ExpansionTile(
+                leading: const Icon(Icons.menu_book_outlined, color: Colors.orange),
+                title: Text(q.prompt, style: const TextStyle(fontWeight: FontWeight.w800)),
+                subtitle: Text(english
+                  ? 'Your answer: ' + (answer == null ? 'Skipped' : q.options[answer]) + ' • Correct: ' + q.options[q.answer]
+                  : 'A tua resposta: ' + (answer == null ? 'Sem resposta' : q.options[answer]) + ' • Correcta: ' + q.options[q.answer]),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(15, 0, 15, 15),
+                    child: Align(alignment: Alignment.centerLeft, child: Text(q.explanation, style: const TextStyle(height: 1.5))),
+                  ),
+                ],
+              ),
+            );
+          }),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: _startRound,
+          icon: const Icon(Icons.refresh),
+          label: Text(english ? 'Try another round' : 'Fazer outra ronda'),
+        ),
+        OutlinedButton(
+          onPressed: _resetToSetup,
+          child: Text(english ? 'Change topic or mode' : 'Mudar tema ou modo'),
+        ),
+      ],
+    );
   }
 
   @override
-  Widget build(BuildContext context){
-    final qs=questions;
-    final gradeOptions=['Todas','7.ª classe','8.ª classe','9.ª classe','10.ª classe','11.ª classe','12.ª classe'];
+  Widget build(BuildContext context) {
+    final english = _english;
     return Scaffold(
-      appBar:AppBar(title:Text(_english?'Exercises and assessments':'Exercícios e avaliações')),
-      body:finished
-        ?Center(
-          child:Padding(
-            padding:const EdgeInsets.all(24),
-            child:Column(
-              mainAxisSize:MainAxisSize.min,
-              children:[
-                const Icon(Icons.emoji_events,color:Colors.amber,size:64),
-                Text(
-                  (_english?'Result: ':'Resultado: ')+score.toString()+' / '+qs.length.toString(),
-                  style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold),
-                ),
-                const SizedBox(height:12),
-                FilledButton(
-                  onPressed:()=>setState(() {
-                    index=0;score=0;selected=null;answered=false;finished=false;
-                  }),
-                  child:Text(_english?'Try again':'Repetir avaliação'),
-                ),
-              ],
-            ),
-          ),
-        )
-        :ListView(
-          padding:const EdgeInsets.all(18),
-          children:[
-            DropdownButtonFormField<String>(
-              initialValue:grade,
-              decoration:InputDecoration(
-                labelText:_english?'Grade':'Classe',
-                border:const OutlineInputBorder(),
-              ),
-              items:gradeOptions.map((value)=>DropdownMenuItem(
-                value:value,
-                child:Text(value=='Todas'
-                  ?(_english?'All grades':'Todas')
-                  :localizedGrade(value,_english)),
-              )).toList(),
-              onChanged:(value)=>setState(() {
-                grade=value!;
-                index=0;score=0;selected=null;answered=false;finished=false;
-              }),
-            ),
-            const SizedBox(height:18),
-            Text(
-              (_english?'Question ':'Questão ')+(index+1).toString()+
-              (_english?' of ':' de ')+qs.length.toString(),
-              style:const TextStyle(color:cyan),
-            ),
-            Text(qs[index].prompt,style:const TextStyle(fontSize:20,fontWeight:FontWeight.bold)),
-            const SizedBox(height:12),
-            ...List.generate(qs[index].options.length,(i)=>Card(
-              child:RadioListTile<int>(
-                value:i,
-                groupValue:selected,
-                title:Text(qs[index].options[i]),
-                onChanged:answered?null:(value)=>setState(()=>selected=value),
-              ),
-            )),
-            if(answered)
-              Card(
-                child:Padding(
-                  padding:const EdgeInsets.all(14),
-                  child:Text(
-                    (selected==qs[index].answer
-                      ?(_english?'Correct! ':'Correcto! ')
-                      :(_english
-                        ?'Not quite. The correct answer is: '
-                        :'Não está correcto. A resposta certa é: ')+qs[index].options[qs[index].answer]+'. ')+
-                    qs[index].explanation,
-                    style:const TextStyle(height:1.4),
-                  ),
-                ),
-              ),
-            FilledButton(
-              onPressed:selected==null?null:next,
-              child:Text(!answered
-                ?(_english?'Check answer':'Verificar resposta')
-                :index+1==qs.length
-                  ?(_english?'See result':'Ver resultado')
-                  :(_english?'Next question':'Próxima questão')),
-            ),
-          ],
-        ),
+      appBar: AppBar(title: Text(english ? 'Quiz arena' : 'Arena de desafios')),
+      body: finished
+        ? _resultView(context)
+        : active
+          ? _questionView(context)
+          : _setupView(context),
     );
   }
+}
+
+class _QuizStat extends StatelessWidget {
+  final String label;
+  final String value;
+  const _QuizStat({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: .12),
+      borderRadius: BorderRadius.circular(13),
+      border: Border.all(color: Colors.white.withValues(alpha: .16)),
+    ),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(value, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900)),
+      Text(label, style: const TextStyle(color: Colors.white60, fontSize: 8, fontWeight: FontWeight.w900)),
+    ]),
+  );
 }
 class ProgressScreen extends StatefulWidget {
   const ProgressScreen({super.key});
