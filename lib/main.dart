@@ -753,6 +753,21 @@ class _QuizScreenState extends State<QuizScreen> {
     _advance();
   }
 
+  void _startMissedRound(List<int> missedIndexes) {
+    final missedQuestions = missedIndexes.map((i) => session[i]).toList();
+    if (missedQuestions.isEmpty) return;
+    setState(() {
+      session = missedQuestions;
+      answers = List<int?>.filled(session.length, null);
+      index = 0;
+      selected = null;
+      checked = false;
+      examMode = false;
+      active = true;
+      finished = false;
+    });
+  }
+
   void _resetToSetup() {
     setState(() {
       active = false;
@@ -1136,6 +1151,12 @@ class _QuizScreenState extends State<QuizScreen> {
             );
           }),
         const SizedBox(height: 12),
+        if (missed.isNotEmpty)
+          OutlinedButton.icon(
+            onPressed: () => _startMissedRound(missed),
+            icon: const Icon(Icons.replay_circle_filled_outlined),
+            label: Text(english ? 'Practise missed questions only' : 'Treinar apenas as questões falhadas'),
+          ),
         FilledButton.icon(
           onPressed: _startRound,
           icon: const Icon(Icons.refresh),
