@@ -18,6 +18,7 @@ void main() {
       expect(titles.any((title) => title.contains('Nitrogénio')), isTrue);
 
       final lessons = grade9.units.expand((unit) => unit.lessons).toList();
+      expect(lessons.length, 24);
       expect(lessons.any((lesson) => lesson.id == '9-u2-2' && lesson.title.contains('Isótopos')), isTrue);
       expect(lessons.every((lesson) => englishLessons.containsKey(lesson.id)), isTrue);
     });
@@ -26,7 +27,7 @@ void main() {
       final grade10 = mozambiqueCurriculum.firstWhere((item) => item.grade == '10.ª classe');
       expect(grade10.units.length, 6);
       final allLessons = grade10.units.expand((unit) => unit.lessons).toList();
-      expect(allLessons.length, 16);
+      expect(allLessons.length, 26);
       expect(allLessons.every((lesson) => englishLessons.containsKey(lesson.id)), isTrue);
       expect(allLessons.any((lesson) => lesson.title.contains('Hidrocarbonetos')), isTrue);
       expect(allLessons.any((lesson) => lesson.title.contains('Fenóis')), isTrue);
