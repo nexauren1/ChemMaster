@@ -12,11 +12,11 @@ QuizQuestion('q5','8.ª classe','Cálculos químicos','Qual é a expressão que 
 QuizQuestion('q6','8.ª classe','Ligação química','Que tipo de ligação predomina no cloreto de sódio?',['Covalente','Metálica','Iónica','Nuclear'],2,'O NaCl é formado por iões Na+ e Cl−.'),
 QuizQuestion('q7','9.ª classe','Neutralização','Que produtos resultam de HCl + KOH?',['KCl + H2O','KOH + Cl2','H2 + KCl','K2O + HCl'],0,'Ácido clorídrico e hidróxido de potássio formam cloreto de potássio e água.'),
 QuizQuestion('q8','9.ª classe','Nomenclatura','Qual é o nome de KOH?',['Óxido de potássio','Ácido potássico','Hidróxido de potássio','Cloreto de potássio'],2,'KOH é o hidróxido de potássio.'),
-QuizQuestion('q9','9.ª classe','Hidrocarbonetos','Qual destas fórmulas representa o eteno?',['C2H6','C2H4','C2H2','CH4'],1,'O eteno é um alceno com uma ligação dupla C=C.'),
+QuizQuestion('q9','10.ª classe','Hidrocarbonetos','Qual destas fórmulas representa o eteno?',['C2H6','C2H4','C2H2','CH4'],1,'O eteno é um alceno com uma ligação dupla C=C.'),
 QuizQuestion('q10','9.ª classe','Óxidos','Fe2O3 é denominado:',['Óxido de ferro (III)','Ácido de ferro','Hidróxido de ferro','Cloreto de ferro'],0,'O oxigénio tem número de oxidação −2; o ferro fica em +3.'),
 
 QuizQuestion('q11','10.ª classe','Estequiometria','Na equação 2H2 + O2 → 2H2O, qual é a proporção molar H2:O2?',['1:1','2:1','1:2','2:2'],1,'Os coeficientes indicam uma proporção de 2 mol de H2 para 1 mol de O2.'),
-QuizQuestion('q12','10.ª classe','Enxofre','Qual é a fórmula do dióxido de enxofre?',['SO','SO2','SO3','H2S'],1,'Dióxido indica dois átomos de oxigénio: SO2.'),
+QuizQuestion('q12','9.ª classe','Enxofre','Qual é a fórmula do dióxido de enxofre?',['SO','SO2','SO3','H2S'],1,'Dióxido indica dois átomos de oxigénio: SO2.'),
 QuizQuestion('q13','10.ª classe','Química orgânica','Qual é o grupo funcional característico dos álcoois?',['Carboxilo','Hidroxilo','Aldeído','Éster'],1,'Os álcoois possuem grupo hidroxilo ligado a carbono saturado.'),
 QuizQuestion('q14','11.ª classe','Estrutura atómica','O número atómico de um elemento indica o número de:',['Neutrões','Protões','Níveis de energia','Isótopos'],1,'O número de protões define a identidade do elemento.'),
 QuizQuestion('q15','11.ª classe','Ligação química','Que ligação envolve a partilha de pares de electrões?',['Iónica','Covalente','Metálica','Nuclear'],1,'Na ligação covalente, os átomos partilham pares de electrões.'),
