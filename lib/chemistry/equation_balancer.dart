@@ -23,8 +23,7 @@ class _Q {
 
 class _EquationTerm {
   final String formula;
-  final int givenCoefficient;
-  const _EquationTerm(this.formula, this.givenCoefficient);
+  const _EquationTerm(this.formula);
 }
 
 class EquationBalancer {
@@ -36,7 +35,7 @@ class EquationBalancer {
     var formula = match.group(2)!.trim();
     // Physical-state labels do not affect atom counts.
     formula = formula.replaceAll(RegExp(r'\s*\((aq|s|l|g)\)\s*$', caseSensitive: false), '');
-    return _EquationTerm(FormulaParser.normalize(formula), coefficient);
+    return _EquationTerm(FormulaParser.normalize(formula));
   }
 
   static String balance(String input) {
@@ -68,8 +67,7 @@ class EquationBalancer {
 
     final matrix = elements.map((element) => List.generate(terms.length, (column) {
       final direction = column < left.length ? 1 : -1;
-      final given = terms[column].givenCoefficient;
-      return _Q(direction * (parsed[column][element] ?? 0) * given);
+      return _Q(direction * (parsed[column][element] ?? 0));
     })).toList();
 
     final rows = matrix.length;
@@ -183,13 +181,10 @@ class EquationBalancer {
       );
     }
 
-    // Fold coefficients supplied by the learner into the newly calculated ones.
-    final finalCoefficients = List.generate(
-      terms.length,
-      (i) => multipliers[i] * terms[i].givenCoefficient,
-    );
-    final common = finalCoefficients.reduce(_Q.gcd);
-    final reducedCoefficients = finalCoefficients.map((v) => v ~/ common).toList();
+    // Existing coefficients in the typed equation are treated as formatting,
+    // not as constraints. The solver derives the lowest positive integer ratio
+    // from the molecular formulas themselves.
+    final reducedCoefficients = multipliers;
 
     // Final independent atom-count verification guards against solver regressions.
     for (final element in elements) {
