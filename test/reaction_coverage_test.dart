@@ -41,7 +41,8 @@ void main() {
         }
         final productSide = prediction.equation.split('→').last;
         for (final term in productSide.split('+')) {
-          final formula = term.trim().replaceFirst(RegExp(r'^\\d+\\s*'), '');
+          final formula = term.trim().replaceFirst(RegExp(r'^\d+\s*'), '');
+          expect(selectable, contains(formula), reason: 'Missing product $formula');
           final parsed = FormulaParser.parse(formula);
           expect(parsed, isNotEmpty, reason: 'Invalid product formula $formula');
         }
