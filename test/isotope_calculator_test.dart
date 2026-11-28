@@ -32,6 +32,11 @@ void main() {
       expect(sodiumIon.neutrons, 12);
     });
 
+    test('renders standard nuclide notation', () {
+      final chlorine = IsotopeResult.calculate(atomicNumber: 17, massNumber: 35);
+      expect(chlorine.notation('Cl'), '³⁵₁₇Cl');
+    });
+
     test('includes textbook isotope examples and useful abundance ranges', () {
       expect(isotopeCatalog['H']!.map((item) => item.massNumber), containsAll([1, 2, 3]));
       expect(isotopeCatalog['O']!.map((item) => item.massNumber), containsAll([16, 17, 18]));
