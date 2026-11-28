@@ -221,6 +221,50 @@ class _ProductDiscoveryScreenState extends State<ProductDiscoveryScreen> {
               onPressed: () => _loadExample(['CO2', 'H2O']),
             ),
             ActionChip(
+              label: const Text('Na₂O + H₂O'),
+              onPressed: () => _loadExample(['Na2O', 'H2O']),
+            ),
+            ActionChip(
+              label: const Text('SO₃ + H₂O'),
+              onPressed: () => _loadExample(['SO3', 'H2O']),
+            ),
+            ActionChip(
+              label: const Text('N₂ + H₂'),
+              onPressed: () => _loadExample(['N2', 'H2']),
+            ),
+            ActionChip(
+              label: const Text('Cl₂ + H₂O'),
+              onPressed: () => _loadExample(['Cl2', 'H2O']),
+            ),
+            ActionChip(
+              label: const Text('HNO₃ + NaOH'),
+              onPressed: () => _loadExample(['HNO3', 'NaOH']),
+            ),
+            ActionChip(
+              label: const Text('AgNO₃ + NaCl'),
+              onPressed: () => _loadExample(['AgNO3', 'NaCl']),
+            ),
+            ActionChip(
+              label: const Text('BaCl₂ + Na₂SO₄'),
+              onPressed: () => _loadExample(['BaCl2', 'Na2SO4']),
+            ),
+            ActionChip(
+              label: const Text('Zn + HCl'),
+              onPressed: () => _loadExample(['Zn', 'HCl']),
+            ),
+            ActionChip(
+              label: const Text('SO₂ + O₂'),
+              onPressed: () => _loadExample(['SO2', 'O2']),
+            ),
+            ActionChip(
+              label: const Text('NO + O₂'),
+              onPressed: () => _loadExample(['NO', 'O2']),
+            ),
+            ActionChip(
+              label: const Text('Pb(NO₃)₂ + KI'),
+              onPressed: () => _loadExample(['Pb(NO3)2', 'KI']),
+            ),
+            ActionChip(
               label: const Text('HCl + KOH'),
               onPressed: () => _loadExample(['HCl', 'KOH']),
             ),
