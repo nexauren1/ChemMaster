@@ -190,10 +190,12 @@ class _IsotopeExplorerScreenState extends State<IsotopeExplorerScreen> {
                   Text(_english ? 'YOUR ISOTOPE' : 'O TEU ISÓTOPO',
                     style: TextStyle(fontSize: 10, letterSpacing: 1.4, fontWeight: FontWeight.w900, color: scheme.primary)),
                   const SizedBox(height: 8),
-                  Text('${_element.symbol}-${result.massNumber}',
-                    style: const TextStyle(fontSize: 29, fontWeight: FontWeight.w900)),
-                  Text('⁽A=${result.massNumber} • Z=${result.atomicNumber}⁾',
-                    style: TextStyle(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600)),
+                  Text(result.notation(_element.symbol),
+                    style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w900)),
+                  Text(_english ? 'Nuclide notation • mass number above, atomic number below'
+                      : 'Notação nuclear • número de massa em cima, número atómico em baixo',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600, fontSize: 11)),
                   const SizedBox(height: 16),
                   Row(children: [
                     Expanded(child: _ParticleCard(label: _english ? 'PROTONS' : 'PROTÕES', value: result.atomicNumber, symbol: 'p⁺', color: scheme.primary)),
