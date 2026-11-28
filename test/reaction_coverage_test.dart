@@ -5,6 +5,7 @@ import 'package:chemmaster/chemistry/formula_parser.dart';
 import 'package:chemmaster/chemistry/reaction_predictor.dart';
 import 'package:chemmaster/data/chemical_catalog.dart';
 import 'package:chemmaster/data/periodic_elements.dart';
+import 'package:chemmaster/data/reaction_localization.dart';
 
 void main() {
   group('Release candidate reaction coverage', () {
