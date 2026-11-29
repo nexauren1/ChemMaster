@@ -7,6 +7,7 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         locale: Locale('pt'),
+        supportedLocales: [Locale('pt'), Locale('en')],
         home: AcademyScreen(),
       ),
     );
