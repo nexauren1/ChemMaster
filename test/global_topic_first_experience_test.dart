@@ -19,7 +19,7 @@ void main() {
     expect(find.text('Todas as classes'), findsNothing);
     expect(find.byType(TextField), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField), 'isótopos');
+    await tester.enterText(find.byType(TextField), 'isotopos');
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Isótopos'), findsWidgets);
@@ -46,6 +46,7 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         locale: Locale('pt'),
+        supportedLocales: [Locale('pt'), Locale('en')],
         home: QuizScreen(),
       ),
     );
