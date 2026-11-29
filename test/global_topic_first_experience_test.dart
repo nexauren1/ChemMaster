@@ -52,6 +52,11 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         locale: Locale('pt'),
+        localizationsDelegates: [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         supportedLocales: [Locale('pt'), Locale('en')],
         home: QuizScreen(),
       ),
