@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:chemmaster/main.dart';
+
+void main() {
+  testWidgets('Academy browses concepts without showing school grades', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('pt'),
+        home: AcademyScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Explorar Química'), findsOneWidget);
+    expect(find.text('9.ª classe'), findsNothing);
+    expect(find.text('10.ª classe'), findsNothing);
+    expect(find.text('Todas as classes'), findsNothing);
+    expect(find.byType(TextField), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'isótopos');
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Isótopos'), findsWidgets);
+    expect(find.text('9.ª classe'), findsNothing);
+    expect(find.text('10.ª classe'), findsNothing);
+  });
+
+  testWidgets('Quiz setup filters by topic, not by school grade', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('pt'),
+        home: QuizScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Arena de desafios'), findsOneWidget);
+    expect(find.text('Tema'), findsOneWidget);
+    expect(find.text('Classe'), findsNothing);
+    expect(find.text('9.ª classe'), findsNothing);
+    expect(find.text('10.ª classe'), findsNothing);
+  });
+}
