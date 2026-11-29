@@ -1446,7 +1446,7 @@ class _ProgressScreenState extends State<ProgressScreen>{
           ]),
           Card(child:ListTile(
             leading:const Icon(Icons.menu_book,color:cyan),
-            title:Text(english?'Completed lessons':'Lições concluídas'),
+            title:Text(english?'Completed topics':'Temas concluídos'),
             trailing:Text(lessons.length.toString()),
           )),
           Card(child:ListTile(
@@ -1461,8 +1461,8 @@ class _ProgressScreenState extends State<ProgressScreen>{
           )),
           if(lessons.isEmpty&&scores.isEmpty)
             Text(english
-              ?'No progress has been saved yet. Complete a lesson or take a quiz.'
-              :'Ainda não há progresso guardado. Conclui uma lição ou faz uma avaliação.'),
+              ?'No progress has been saved yet. Explore a topic or take a quiz.'
+              :'Ainda não há progresso guardado. Explora um tema ou faz uma avaliação.'),
         ]);
       },
     );
@@ -1552,16 +1552,16 @@ class SettingsScreen extends StatelessWidget {
           leading:const Icon(Icons.delete_outline,color:Colors.orange),
           title:Text(english?'Clear progress':'Limpar progresso'),
           subtitle:Text(english
-              ?'Delete completed lessons and saved results.'
-              :'Apagar lições concluídas e resultados guardados.'),
+              ?'Delete completed topics and saved results.'
+              :'Apagar temas concluídos e resultados guardados.'),
           onTap:()async{
             final confirmed=await showDialog<bool>(
               context:context,
               builder:(dialogContext)=>AlertDialog(
                 title:Text(english?'Clear progress?':'Limpar progresso?'),
                 content:Text(english
-                    ?'This deletes completed lessons and saved results on this device.'
-                    :'Esta acção apaga as lições concluídas e os resultados guardados neste dispositivo.'),
+                    ?'This deletes completed topics and saved results on this device.'
+                    :'Esta acção apaga os temas concluídos e os resultados guardados neste dispositivo.'),
                 actions:[
                   TextButton(
                     onPressed:()=>Navigator.pop(dialogContext,false),
