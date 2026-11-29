@@ -379,6 +379,7 @@ class _AcademyScreenState extends State<AcademyScreen> {
         else
           ...groups.map((group) => Card(
                 child: ExpansionTile(
+                  key: ValueKey('${group.key}-${_searchController.text.trim()}'),
                   initiallyExpanded: _searchController.text.trim().isNotEmpty,
                   leading: const Icon(Icons.menu_book, color: cyan),
                   title: Text(
