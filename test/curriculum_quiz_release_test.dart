@@ -47,6 +47,21 @@ void main() {
     });
   });
 
+  test('the complete topic library has English translations', () {
+    final allLessons = mozambiqueCurriculum
+        .expand((curriculum) => curriculum.units)
+        .expand((unit) => unit.lessons)
+        .toList();
+    expect(allLessons.length, 85);
+    expect(allLessons.every((lesson) => englishLessons.containsKey(lesson.id)), isTrue);
+
+    for (final curriculum in mozambiqueCurriculum) {
+      for (final unit in curriculum.units) {
+        expect(localizedUnitTitle(unit.title, true), isNot(unit.title));
+      }
+    }
+  });
+
   group('Quiz challenge', () {
     test('has broad coverage across grades 7 to 12 and includes isotope practice', () {
       expect(quizBank.length, greaterThanOrEqualTo(60));
