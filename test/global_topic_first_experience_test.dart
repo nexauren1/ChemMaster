@@ -26,6 +26,21 @@ void main() {
     expect(find.text('10.ª classe'), findsNothing);
   });
 
+  test('legacy quiz history labels no longer expose saved grade prefixes', () {
+    expect(
+      quizProgressDisplayLabel('quiz-9.ª classe-Neutralização-practice', false),
+      'Neutralização • Treino',
+    );
+    expect(
+      quizProgressDisplayLabel('quiz-10.ª classe-Neutralização-exam', true),
+      'Neutralisation • Exam',
+    );
+    expect(
+      quizProgressDisplayLabel('quiz-Todas-Todos os tópicos-practice', false),
+      'Todos os tópicos • Treino',
+    );
+  });
+
   testWidgets('Quiz setup filters by topic, not by school grade', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
