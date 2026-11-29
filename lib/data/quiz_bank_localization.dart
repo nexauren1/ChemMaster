@@ -33,7 +33,7 @@ const englishQuiz = <String, QuizTranslation>{
   'q22': QuizTranslation('Proteins are natural polymers made from:',['Monosaccharides','Amino acids','Fatty acids','Nucleotides'],'Proteins are chains of amino acids joined by peptide bonds.'),
 
   'q23': QuizTranslation('What is the correct relationship between mass number A, atomic number Z and neutron number N?',['A = Z − N','A = Z + N','N = A + Z','Z = A + N'],'Mass number counts nucleons: protons plus neutrons.'),
-  'q24': QuizTranslation('Chlorine-37 has atomic number Z = 17. How many neutrons does it have?',['17','20','37','54'],'N = A − Z = 37 − 17 = 20.'),
+  'q24': QuizTranslation('Chlorine-37 has atomic number Z = 17. How many neutrons does it have?',['17','20','37','54'],'Subtract the atomic number from the mass number: N = 37 − 17 = 20 neutrons.'),
   'q25': QuizTranslation('Two atoms are isotopes when they have:',['The same A and different Z','The same Z and different A','Always the same number of neutrons','The same number of electrons and mass'],'Isotopes belong to the same element: they have the same number of protons and different mass numbers.'),
   'q26': QuizTranslation('Carbon-12 and carbon-14 both have:',['6 protons','12 protons','14 neutrons','The same mass'],'Carbon has Z = 6; the number of protons remains the same in its isotopes.'),
   'q27': QuizTranslation('What is the shell distribution of a neutral chlorine atom (Z = 17)?',['2:8:7','2:7:8','8:8:1','2:6:9'],'Its 17 electrons are distributed as 2 in the first shell, 8 in the second and 7 in the third.'),
