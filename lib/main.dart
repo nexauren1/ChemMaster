@@ -110,7 +110,7 @@ class _AppShellState extends State<AppShell> {
       onDestinationSelected:(v)=>setState(()=>tab=v),
       destinations:[
         NavigationDestination(icon:const Icon(Icons.home_outlined),label:chemText(context,'Início','Home')),
-        NavigationDestination(icon:const Icon(Icons.menu_book_outlined),label:chemText(context,'Academia','Academy')),
+        NavigationDestination(icon:const Icon(Icons.menu_book_outlined),label:chemText(context,'Explorar','Explore')),
         NavigationDestination(icon:const Icon(Icons.science_outlined),label:chemText(context,'Laboratório','Lab')),
         NavigationDestination(icon:const Icon(Icons.insights_outlined),label:chemText(context,'Progresso','Progress')),
         NavigationDestination(icon:const Icon(Icons.more_horiz),label:chemText(context,'Mais','More')),
