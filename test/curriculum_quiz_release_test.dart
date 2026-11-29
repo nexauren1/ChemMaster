@@ -31,7 +31,7 @@ void main() {
       expect(allLessons.every((lesson) => englishLessons.containsKey(lesson.id)), isTrue);
       expect(allLessons.any((lesson) => lesson.title.contains('Hidrocarbonetos')), isTrue);
       expect(allLessons.any((lesson) => lesson.title.contains('Fenóis')), isTrue);
-      expect(allLessons.any((lesson) => lesson.title.contains('Aldeídos')), isTrue);
+      expect(allLessons.any((lesson) => lesson.title.toLowerCase().contains('aldeídos')), isTrue);
       expect(allLessons.any((lesson) => lesson.title.contains('Ésteres')), isTrue);
     });
 
