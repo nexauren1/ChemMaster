@@ -29,7 +29,7 @@ When an element is selected for a reaction, the app uses common elemental forms 
 
 ### Reaction discovery and balancing
 
-The offline reaction library contains 50 curated school-level rules and examples, covering:
+The offline reaction library contains 79 curated reaction rules and examples, covering:
 
 - synthesis and decomposition;
 - complete combustion of common hydrocarbons and glucose (as an overall equation);
@@ -76,7 +76,7 @@ The current beta contains 85 introductory learning notes, 60 multiple-choice que
 - **Atomic mass is not isotope mass number.** Neutron calculations use an explicitly selected integer A. The periodic-table atomic mass is an average/representative value and must not be substituted blindly for a specified isotope.
 - **Electron configurations need specialist review for some heavy elements.** The calculator applies the filling order and common exceptions; approximate cases are flagged rather than presented as certain.
 - **Educational content requires subject-matter review.** The reaction bank, atomic data, exercises and lesson summaries should be reviewed by Chemistry teachers and cross-checked against reliable references before public educational use.
-- **Safety first.** Chemical examples are learning content, not instructions to perform reactions. Hazardous reactions and substances include warnings where relevant. Practical work must follow school laboratory procedures and teacher supervision.
+- **Safety first.** Chemical examples are learning content, not instructions to perform reactions. Hazardous reactions and substances include warnings where relevant. Practical work must follow appropriate laboratory procedures, local safety rules and qualified supervision.
 
 ## Architecture
 
