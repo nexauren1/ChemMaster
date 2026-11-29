@@ -306,8 +306,8 @@ class _AcademyScreenState extends State<AcademyScreen> {
               Expanded(
                 child: Text(
                   english
-                      ? 'Learn by concept, not by school grade. Explore chemistry at your own pace.'
-                      : 'Aprende por conceitos, não por classe escolar. Explora a Química ao teu ritmo.',
+                      ? 'Explore connected concepts and learn at your own pace.'
+                      : 'Explora conceitos relacionados e aprende ao teu próprio ritmo.',
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
