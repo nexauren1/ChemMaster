@@ -1423,6 +1423,29 @@ class _QuizStat extends StatelessWidget {
     ]),
   );
 }
+String quizProgressDisplayLabel(String rawKey, bool english) {
+  if (!rawKey.startsWith('quiz-')) return rawKey;
+
+  var topic = rawKey.substring('quiz-'.length);
+  topic = topic.replaceFirst(RegExp(r'^(?:\d+\.ª classe|Todas)-'), '');
+
+  var examMode = false;
+  if (topic.endsWith('-exam')) {
+    topic = topic.substring(0, topic.length - '-exam'.length);
+    examMode = true;
+  } else if (topic.endsWith('-practice')) {
+    topic = topic.substring(0, topic.length - '-practice'.length);
+  }
+
+  final translatedTopic = topic == 'Todos os tópicos'
+      ? (english ? 'All topics' : topic)
+      : localizedQuizUnit(topic, english);
+  final mode = examMode
+      ? (english ? 'Exam' : 'Prova')
+      : (english ? 'Practice' : 'Treino');
+  return '$translatedTopic • $mode';
+}
+
 class ProgressScreen extends StatefulWidget {
   const ProgressScreen({super.key});
   @override State<ProgressScreen> createState()=>_ProgressScreenState();
@@ -1456,7 +1479,7 @@ class _ProgressScreenState extends State<ProgressScreen>{
           )),
           Text(english?'Best results':'Melhores resultados',style:const TextStyle(fontSize:18,fontWeight:FontWeight.bold)),
           ...scores.entries.map((entry)=>ListTile(
-            title:Text(entry.key),
+            title:Text(quizProgressDisplayLabel(entry.key, english)),
             trailing:Text(entry.value.toString()+(english?' points':' pontos')),
           )),
           if(lessons.isEmpty&&scores.isEmpty)
