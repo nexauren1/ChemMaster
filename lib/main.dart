@@ -1084,7 +1084,6 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Widget _resultView(BuildContext context) {
     final english = _english;
-    final scheme = Theme.of(context).colorScheme;
     final score = _score;
     final percent = session.isEmpty ? 0 : (score * 100 / session.length).round();
     final missed = List.generate(session.length, (i) => i)
