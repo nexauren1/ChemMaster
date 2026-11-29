@@ -1,6 +1,6 @@
 # ChemMaster
 
-**ChemMaster** is an offline-first Chemistry learning and problem-solving app built with Flutter. It starts with the Mozambique secondary-school curriculum (grades 7–12) and supports **Português** and **English**.
+**ChemMaster** is an offline-first Chemistry learning and problem-solving app built with Flutter for learners around the world. It supports **Português** and **English**. Its initial content map gives special attention to Mozambique and local educational needs, while the app experience is organised by scientific topics rather than school grades.
 
 The product is designed around a practical learning problem: learners should not need to memorise exact formula spelling before they can explore a reaction. They choose substances from a visual catalogue, build a reaction, see the balanced equation and check why it is balanced.
 
@@ -13,7 +13,7 @@ The former generic tools list is organised as a Chemistry Lab, grouped by the ta
 - **Reactions & equations:** discover known products from selected reactants; build both sides of an equation; balance it; explore reaction types.
 - **Elements & atoms:** periodic table, atomic structure (Z, A, N, protons and electrons), and electron configuration.
 - **Calculations & solutions:** molar mass, amount of substance, molar concentration, density, mass percentage and dilution.
-- **Learn & practise:** searchable bilingual glossary, nomenclature, curriculum lessons, worked examples and multiple-choice exercises with explanations.
+- **Learn & practise:** searchable bilingual concept library, clear explanations, worked examples, glossary, nomenclature and topic-based exercises with feedback. Learners browse by subject, never by school-grade labels.
 
 ### Shared visual chemical catalogue
 
@@ -56,15 +56,15 @@ Portuguese and English are available from Settings. The selected language is sav
 
 Core tools and content are stored in the application; they do not require a live connection. Progress is saved on the device using SharedPreferences. There is no account or cloud synchronisation in this version.
 
-## Curriculum
+## Global learning approach
 
-The curriculum structure follows the Mozambique INDE/MEC secondary Chemistry programme for the 1st cycle (7th, 8th and 9th grades) and 2nd cycle (10th, 11th and 12th grades).
+ChemMaster is intended for learners worldwide. Its learning library is organised around Chemistry concepts and topic areas, not national grade/year labels. The initial topic map prioritises content relevant to Mozambique, including the official INDE/MEC Chemistry programme as an important local reference. This is a starting point for a wider international knowledge base, not a restriction on audience or curriculum.
 
-Programme references:
+Mozambique programme references:
 - 1st cycle: https://ieda.gov.mz/site/wp-content/uploads/2020/10/ANEXO_X_PROGRAMA_QUIMICA_ES_I_CICLO_GM_11_02_26_assinado.pdf
 - 2nd cycle: https://ieda.gov.mz/site/wp-content/uploads/2020/10/ANEXO_X_PROGRAMA_QUIMICA_ES_II_CICLO_GM_11_02_26_assinado.pdf
 
-The app currently contains 50 introductory lessons, 22 multiple-choice questions and a 35-term bilingual glossary across the six grades. This is a starting content set, not complete coverage of every learning objective, term or teaching-hour requirement in the official programme. Lesson material is newly written to support the curriculum topics; it is not a reproduction of the full official programme. Teachers should review and expand it before formal school adoption.
+The current beta contains 85 introductory learning notes, 60 multiple-choice questions and a 34-term bilingual glossary, alongside an offline reaction catalogue with more than 75 curated reactant combinations. This is a growing starter library, not complete coverage of global Chemistry or every learning objective in the Mozambique programme. Content is newly written and should be reviewed by Chemistry educators before formal educational adoption.
 
 ## Scientific scope and limitations
 
