@@ -142,8 +142,8 @@ class HomeScreen extends StatelessWidget {
           Text(english?'Chemistry, made clearer.':'Química, com mais clareza.',style:const TextStyle(fontSize:23,fontWeight:FontWeight.bold)),
           const SizedBox(height:8),
           Text(english
-            ?'Choose elements and substances, explore reactions and learn why the answers work.'
-            :'Escolhe elementos e substâncias, explora reacções e aprende por que razão as respostas funcionam.'),
+            ?'Explore chemistry concepts, test ideas and understand why reactions work. Learn globally, with local examples from Mozambique.'
+            :'Explora conceitos de Química, testa ideias e compreende as reacções. Aprende para o mundo, com exemplos locais de Moçambique.'),
           const SizedBox(height:12),
           Row(children:[
             const Icon(Icons.offline_bolt,color:Colors.amber),
@@ -219,94 +219,335 @@ class _HomeCard extends StatelessWidget {
 
 class AcademyScreen extends StatefulWidget {
   const AcademyScreen({super.key});
-  @override State<AcademyScreen> createState()=>_AcademyScreenState();
+  @override
+  State<AcademyScreen> createState() => _AcademyScreenState();
 }
+
 class _AcademyScreenState extends State<AcademyScreen> {
-  String grade='7.ª classe';
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<MapEntry<String, List<Lesson>>> _topicGroups(bool english) {
+    final groups = <String, List<Lesson>>{};
+    for (final collection in mozambiqueCurriculum) {
+      for (final unit in collection.units) {
+        final title = localizedUnitTitle(unit.title, english)
+            .replaceFirst(RegExp(r'^[IVXLCDM]+\s*[—–-]\s*'), '')
+            .trim();
+        groups.putIfAbsent(title, () => <Lesson>[]).addAll(unit.lessons);
+      }
+    }
+
+    final query = _searchController.text.trim().toLowerCase();
+    final filtered = <MapEntry<String, List<Lesson>>>[];
+    for (final entry in groups.entries) {
+      final matches = entry.value.where((lesson) {
+        final searchable = [
+          entry.key,
+          localizedLessonTitle(lesson, english),
+          localizedLessonSummary(lesson, english),
+          localizedLessonBody(lesson, english),
+          localizedLessonExample(lesson, english),
+        ].join(' ').toLowerCase();
+        return query.isEmpty || searchable.contains(query);
+      }).toList();
+      if (matches.isNotEmpty) {
+        filtered.add(MapEntry(entry.key, matches));
+      }
+    }
+    filtered.sort((a, b) => a.key.compareTo(b.key));
+    return filtered;
+  }
+
   @override
   Widget build(BuildContext context) {
     final english = isEnglish(context);
-    final selected=mozambiqueCurriculum.firstWhere((c)=>c.grade==grade);
-    return ListView(padding:const EdgeInsets.all(18),children:[
-      Text(english?'Academy':'Academia',style:const TextStyle(fontSize:27,fontWeight:FontWeight.w900)),
-      Text(english
-        ?'Mozambique secondary Chemistry curriculum • grades 7–12'
-        :'Programa de Química • 7.ª à 12.ª classe • Moçambique'),
-      const SizedBox(height:12),
-      Wrap(
-        spacing:7,
-        children:mozambiqueCurriculum.map((c)=>ChoiceChip(
-          label:Text(localizedGrade(c.grade,english)),
-          selected:grade==c.grade,
-          onSelected:(_)=>setState(()=>grade=c.grade),
-        )).toList(),
-      ),
-      const SizedBox(height:12),
-      ...selected.units.map((unit)=>Card(
-        child:ExpansionTile(
-          leading:const Icon(Icons.menu_book,color:cyan),
-          title:Text(localizedUnitTitle(unit.title,english),style:const TextStyle(fontWeight:FontWeight.bold)),
-          subtitle:Text(unit.lessons.length.toString()+(english?' lessons':' lições')),
-          children:unit.lessons.map((lesson)=>ListTile(
-            title:Text(localizedLessonTitle(lesson,english)),
-            subtitle:Text(localizedLessonSummary(lesson,english),maxLines:2,overflow:TextOverflow.ellipsis),
-            trailing:const Icon(Icons.arrow_forward_ios,size:15),
-            onTap:()=>Navigator.push(context,neonRoute(LessonScreen(lesson:lesson,grade:grade))),
-          )).toList(),
+    final groups = _topicGroups(english);
+    final topicCount = groups.length;
+    final lessonCount = groups.fold<int>(
+      0,
+      (total, group) => total + group.value.length,
+    );
+
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        Text(
+          english ? 'Explore Chemistry' : 'Explorar Química',
+          style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w900),
         ),
-      )),
-      const SizedBox(height:8),
-      Text(
-        english
-          ?'Introductory lessons are organised across all six grades. Detailed coverage is expanded and reviewed continuously.'
-          :'Conteúdos introdutórios organizados para as seis classes. A cobertura detalhada será ampliada e revista continuamente.',
-        style:const TextStyle(fontSize:12,color:Colors.amber),
-      ),
-    ]);
+        const SizedBox(height: 5),
+        Text(
+          english
+              ? 'A global learning library, with examples and applications connected to Mozambique.'
+              : 'Uma biblioteca de aprendizagem global, com exemplos e aplicações também ligados a Moçambique.',
+          style: const TextStyle(height: 1.45),
+        ),
+        const SizedBox(height: 15),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF0756C9), Color(0xFF32117D), Color(0xFF091B43)],
+            ),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.public, color: Colors.white, size: 31),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  english
+                      ? 'Learn by concept, not by school grade. Explore chemistry at your own pace.'
+                      : 'Aprende por conceitos, não por classe escolar. Explora a Química ao teu ritmo.',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    height: 1.4,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 15),
+        TextField(
+          controller: _searchController,
+          onChanged: (_) => setState(() {}),
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: english
+                ? 'Search topics, formulas or explanations'
+                : 'Pesquisar temas, fórmulas ou explicações',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: _searchController.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: english ? 'Clear search' : 'Limpar pesquisa',
+                    onPressed: () {
+                      _searchController.clear();
+                      setState(() {});
+                    },
+                    icon: const Icon(Icons.close),
+                  ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: _LibraryStat(
+                label: english ? 'TOPIC AREAS' : 'ÁREAS TEMÁTICAS',
+                value: topicCount.toString(),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _LibraryStat(
+                label: english ? 'LEARNING NOTES' : 'CONTEÚDOS',
+                value: lessonCount.toString(),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        if (groups.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 36),
+            child: Column(
+              children: [
+                const Icon(Icons.search_off, size: 42, color: cyan),
+                const SizedBox(height: 10),
+                Text(
+                  english
+                      ? 'No topics match this search.'
+                      : 'Nenhum tema corresponde a esta pesquisa.',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+          )
+        else
+          ...groups.map((group) => Card(
+                child: ExpansionTile(
+                  leading: const Icon(Icons.menu_book, color: cyan),
+                  title: Text(
+                    group.key,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    group.value.length.toString() +
+                        (english ? ' topics' : ' conteúdos'),
+                  ),
+                  children: group.value
+                      .map((lesson) => ListTile(
+                            contentPadding: const EdgeInsets.fromLTRB(18, 2, 14, 2),
+                            title: Text(
+                              localizedLessonTitle(lesson, english),
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            subtitle: Text(
+                              localizedLessonSummary(lesson, english),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            trailing: const Icon(Icons.arrow_forward_ios, size: 15),
+                            onTap: () => Navigator.push(
+                              context,
+                              neonRoute(LessonScreen(lesson: lesson)),
+                            ),
+                          ))
+                      .toList(),
+                ),
+              )),
+        const SizedBox(height: 12),
+        Text(
+          english
+              ? 'The library starts with topics relevant to Mozambique and is designed to grow with international content and examples.'
+              : 'A biblioteca começa com temas relevantes para Moçambique e foi pensada para crescer com conteúdos e exemplos internacionais.',
+          style: const TextStyle(fontSize: 12, color: Colors.amber, height: 1.4),
+        ),
+      ],
+    );
   }
 }
+
+class _LibraryStat extends StatelessWidget {
+  final String label;
+  final String value;
+  const _LibraryStat({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: .55),
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: cyan.withValues(alpha: .2)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+            Text(label, style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w800)),
+          ],
+        ),
+      );
+}
+
 class LessonScreen extends StatelessWidget {
   final Lesson lesson;
-  final String grade;
-  const LessonScreen({super.key,required this.lesson,required this.grade});
+  const LessonScreen({super.key, required this.lesson});
+
   @override
   Widget build(BuildContext context) {
     final english = isEnglish(context);
     return Scaffold(
-      appBar:AppBar(title:Text(localizedLessonTitle(lesson,english))),
-      body:ListView(padding:const EdgeInsets.all(18),children:[
-        Text(localizedGrade(grade,english),style:const TextStyle(color:cyan,fontWeight:FontWeight.bold)),
-        Text(localizedLessonSummary(lesson,english),style:const TextStyle(fontSize:19,fontWeight:FontWeight.bold)),
-        const SizedBox(height:14),
-        Card(child:Padding(
-          padding:const EdgeInsets.all(16),
-          child:Text(localizedLessonBody(lesson,english),style:const TextStyle(fontSize:16,height:1.5)),
-        )),
-        ExpansionTile(
-          title:Text(english?'Worked example':'Exemplo explicado'),
-          leading:const Icon(Icons.lightbulb_outline,color:Colors.orange),
-          children:[
-            Padding(
-              padding:const EdgeInsets.all(16),
-              child:Text(localizedLessonExample(lesson,english)),
+      appBar: AppBar(title: Text(localizedLessonTitle(lesson, english))),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: .09),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: cyan.withValues(alpha: .22)),
             ),
-          ],
-        ),
-        const SizedBox(height:16),
-        FilledButton.icon(
-          onPressed:()async{
-            await ProgressStore.completeLesson(lesson.id);
-            if(context.mounted)ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content:Text(english?'Lesson marked as completed.':'Lição marcada como concluída.')),
-            );
-          },
-          icon:const Icon(Icons.check),
-          label:Text(english?'Mark as completed':'Marcar como concluída'),
-        ),
-      ]),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  english ? 'KEY IDEA' : 'IDEIA-CHAVE',
+                  style: const TextStyle(
+                    color: cyan,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                Text(
+                  localizedLessonSummary(lesson, english),
+                  style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, height: 1.35),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 13),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(17),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    english ? 'Explanation' : 'Explicação',
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    localizedLessonBody(lesson, english),
+                    style: const TextStyle(fontSize: 16, height: 1.6),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Card(
+            child: ExpansionTile(
+              initiallyExpanded: true,
+              leading: const Icon(Icons.lightbulb_outline, color: Colors.orange),
+              title: Text(
+                english ? 'Worked example' : 'Exemplo explicado',
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(17, 0, 17, 17),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      localizedLessonExample(lesson, english),
+                      style: const TextStyle(fontSize: 15, height: 1.5),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () async {
+              await ProgressStore.completeLesson(lesson.id);
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      english ? 'Topic marked as completed.' : 'Tema marcado como concluído.',
+                    ),
+                  ),
+                );
+              }
+            },
+            icon: const Icon(Icons.check),
+            label: Text(english ? 'Mark topic as completed' : 'Marcar tema como concluído'),
+          ),
+        ],
+      ),
     );
   }
 }
+
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
   @override
@@ -658,7 +899,6 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  String grade = 'Todas';
   String topic = 'Todos os tópicos';
   bool examMode = false;
   bool active = false;
@@ -675,14 +915,11 @@ class _QuizScreenState extends State<QuizScreen> {
   }).fold(0, (a, b) => a + b);
 
   List<QuizQuestion> get _pool => quizBank.where((q) {
-    final gradeMatch = grade == 'Todas' || q.grade == grade;
-    final topicMatch = topic == 'Todos os tópicos' || q.unit == topic;
-    return gradeMatch && topicMatch;
+    return topic == 'Todos os tópicos' || q.unit == topic;
   }).toList();
 
   List<String> get _topics {
     final values = quizBank
-        .where((q) => grade == 'Todas' || q.grade == grade)
         .map((q) => q.unit)
         .toSet()
         .toList()
@@ -714,7 +951,7 @@ class _QuizScreenState extends State<QuizScreen> {
       finished = true;
     });
     ProgressStore.saveQuiz(
-      'quiz-$grade-$topic-${examMode ? 'exam' : 'practice'}',
+      'quiz-$topic-${examMode ? 'exam' : 'practice'}',
       _score,
       session.length,
     );
@@ -823,7 +1060,6 @@ class _QuizScreenState extends State<QuizScreen> {
   Widget _setupView(BuildContext context) {
     final english = _english;
     final scheme = Theme.of(context).colorScheme;
-    final options = ['Todas','7.ª classe','8.ª classe','9.ª classe','10.ª classe','11.ª classe','12.ª classe'];
     final count = _pool.length;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 30),
@@ -859,7 +1095,7 @@ class _QuizScreenState extends State<QuizScreen> {
               const SizedBox(height: 14),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 _QuizStat(label: english ? 'QUESTIONS' : 'QUESTÕES', value: quizBank.length.toString()),
-                _QuizStat(label: english ? 'GRADES' : 'CLASSES', value: '6'),
+                _QuizStat(label: english ? 'TOPICS' : 'TEMAS', value: (quizBank.map((q) => q.unit).toSet().length).toString()),
                 _QuizStat(label: english ? 'MODES' : 'MODOS', value: '2'),
               ]),
             ],
@@ -873,23 +1109,6 @@ class _QuizScreenState extends State<QuizScreen> {
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(children: [
-              DropdownButtonFormField<String>(
-                initialValue: grade,
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: english ? 'School grade' : 'Classe',
-                  prefixIcon: const Icon(Icons.school_outlined),
-                ),
-                items: options.map((value) => DropdownMenuItem(
-                  value: value,
-                  child: Text(value == 'Todas' ? (english ? 'All grades' : 'Todas as classes') : localizedGrade(value, english)),
-                )).toList(),
-                onChanged: (value) => setState(() {
-                  grade = value ?? 'Todas';
-                  topic = 'Todos os tópicos';
-                }),
-              ),
-              const SizedBox(height: 12),
               DropdownButtonFormField<String>(
                 initialValue: topic,
                 isExpanded: true,
@@ -986,9 +1205,9 @@ class _QuizScreenState extends State<QuizScreen> {
             borderRadius: BorderRadius.circular(15),
           ),
           child: Row(children: [
-            Icon(examMode ? Icons.fact_check_outlined : Icons.school_outlined, color: scheme.primary),
+            Icon(examMode ? Icons.fact_check_outlined : Icons.category_outlined, color: scheme.primary),
             const SizedBox(width: 9),
-            Expanded(child: Text(localizedGrade(question.grade, english) + ' • ' + localizedQuizUnit(question.unit, english),
+            Expanded(child: Text(localizedQuizUnit(question.unit, english),
               style: TextStyle(fontWeight: FontWeight.w800, color: scheme.primary, fontSize: 12))),
             if (!examMode)
               Text(english ? 'Score: ' + _score.toString() : 'Pontos: ' + _score.toString(),
