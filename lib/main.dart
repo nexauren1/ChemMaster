@@ -217,6 +217,25 @@ class _HomeCard extends StatelessWidget {
   );
 }
 
+String _normaliseChemistrySearch(String input) {
+  var value = input.trim().toLowerCase();
+  const replacements = {
+    'á': 'a', 'à': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a',
+    'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e',
+    'í': 'i', 'ì': 'i', 'î': 'i', 'ï': 'i',
+    'ó': 'o', 'ò': 'o', 'ô': 'o', 'õ': 'o', 'ö': 'o',
+    'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u',
+    'ç': 'c', 'ñ': 'n',
+    '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+    '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+    '−': '-', '–': '-', '—': '-',
+  };
+  for (final entry in replacements.entries) {
+    value = value.replaceAll(entry.key, entry.value);
+  }
+  return value;
+}
+
 class AcademyScreen extends StatefulWidget {
   const AcademyScreen({super.key});
   @override
@@ -243,7 +262,7 @@ class _AcademyScreenState extends State<AcademyScreen> {
       }
     }
 
-    final query = _searchController.text.trim().toLowerCase();
+    final query = _normaliseChemistrySearch(_searchController.text);
     final filtered = <MapEntry<String, List<Lesson>>>[];
     for (final entry in groups.entries) {
       final matches = entry.value.where((lesson) {
@@ -253,8 +272,9 @@ class _AcademyScreenState extends State<AcademyScreen> {
           localizedLessonSummary(lesson, english),
           localizedLessonBody(lesson, english),
           localizedLessonExample(lesson, english),
-        ].join(' ').toLowerCase();
-        return query.isEmpty || searchable.contains(query);
+        ].join(' ');
+        final normalisedSearchable = _normaliseChemistrySearch(searchable);
+        return query.isEmpty || normalisedSearchable.contains(query);
       }).toList();
       if (matches.isNotEmpty) {
         filtered.add(MapEntry(entry.key, matches));
