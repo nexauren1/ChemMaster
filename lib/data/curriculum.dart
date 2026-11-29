@@ -93,6 +93,7 @@ Lesson('9-u6-1','Grupo 15 e nitrogénio','Elementos do grupo, N₂ e formação 
 Lesson('9-u6-2','Amoníaco, óxidos de nitrogénio e nitratos','Propriedades, reacções e nomenclatura de compostos de nitrogénio.','O amoníaco NH₃ reage com ácidos formando sais de amónio. Óxidos como NO e NO₂ participam em transformações atmosféricas e reacções com água. Os sais do ácido nítrico são nitratos; a nomenclatura e o Nox ajudam a interpretar as suas fórmulas.','NH₃ + HCl → NH₄Cl; 2NO + O₂ → 2NO₂.'),
 Lesson('9-u6-3','Ácido nítrico, nitratos e aplicações do nitrogénio','Óxidos, nomenclatura e sais de nitrato.','O ácido nítrico HNO₃ é um oxácido importante; os seus sais contêm o anião nitrato NO₃⁻. Óxidos de nitrogénio participam em reacções atmosféricas e podem contribuir para a formação de ácidos. Os nitratos são usados em fertilizantes, mas o seu uso excessivo pode contaminar águas.','HNO₃ + KOH → KNO₃ + H₂O; KNO₃ é nitrato de potássio.')
 ]),
+    ]),
 CurriculumClass('10.ª classe',[
 CurriculumUnit('I — Carbono e elementos do grupo IVA',[
 Lesson('10-u1-1','Grupo 14 e propriedades do carbono','Distribuição electrónica, tendências periódicas e valência.','O grupo 14 inclui carbono, silício, germânio, estanho e chumbo. O carbono tem quatro electrões de valência e pode formar quatro ligações covalentes, incluindo ligações consigo próprio, originando grande diversidade estrutural.','O carbono tem Z = 6 e distribuição por camadas 2:4.'),
@@ -133,6 +134,7 @@ Lesson('10-u6-2','Ésteres, gorduras, sabões e detergentes','Esterificação, g
 Lesson('10-u6-3','Esterificação e propriedades dos ésteres','Formação, nomenclatura, propriedades e aplicações.','Uma esterificação típica ocorre entre um ácido carboxílico e um álcool, formando éster e água, frequentemente com catalisador ácido. Muitos ésteres têm odores característicos e são usados em aromas, fragrâncias e como solventes.','Ácido etanoico + etanol ⇌ etanoato de etilo + água.'),
 Lesson('10-u6-4','Glicéridos, sabões e detergentes','Gorduras, óleos, saponificação e acção de limpeza.','Triglicéridos são ésteres formados a partir do glicerol e de três ácidos gordos. A hidrólise alcalina (saponificação) produz glicerol e sais de ácidos gordos, que são sabões. Detergentes sintéticos podem funcionar em águas duras de forma diferente dos sabões.','Triglicérido + 3NaOH → glicerol + 3RCOONa; R representa cadeias de ácidos gordos.')
 ]),
+    ]),
 CurriculumClass('11.ª classe',[
 CurriculumUnit('I — Estrutura atómica',[
 Lesson('11-i-1','Modelos atómicos e mecânica quântica','Partículas fundamentais e modelos.','O estudo da estrutura atómica aborda protões, neutrões e electrões, radioactividade, experiência de Rutherford, postulados de Bohr e introdução à mecânica quântica.','O número atómico corresponde ao número de protões do núcleo.')
@@ -153,6 +155,7 @@ CurriculumUnit('VI — Termoquímica',[
 Lesson('11-vi-1','Energia nas reacções','Entalpia e efeito energético.','As reacções podem ser exotérmicas ou endotérmicas. A variação de entalpia representa a energia transferida sob pressão constante.','Uma reacção exotérmica apresenta variação de entalpia negativa.')
 ])
 ]),
+    ]),
 CurriculumClass('12.ª classe',[
 CurriculumUnit('I — Cinética química',[
 Lesson('12-i-1','Velocidade e mecanismo de reacção','Lei da velocidade e factores.','A cinética estuda a velocidade das reacções, os mecanismos e as leis de velocidade. A concentração e a temperatura podem afectar a rapidez das transformações.','A velocidade média pode ser calculada pela variação de concentração dividida pelo intervalo de tempo.')
