@@ -155,7 +155,6 @@ CurriculumUnit('VI — Termoquímica',[
 Lesson('11-vi-1','Energia nas reacções','Entalpia e efeito energético.','As reacções podem ser exotérmicas ou endotérmicas. A variação de entalpia representa a energia transferida sob pressão constante.','Uma reacção exotérmica apresenta variação de entalpia negativa.')
 ])
 ]),
-    ]),
 CurriculumClass('12.ª classe',[
 CurriculumUnit('I — Cinética química',[
 Lesson('12-i-1','Velocidade e mecanismo de reacção','Lei da velocidade e factores.','A cinética estuda a velocidade das reacções, os mecanismos e as leis de velocidade. A concentração e a temperatura podem afectar a rapidez das transformações.','A velocidade média pode ser calculada pela variação de concentração dividida pelo intervalo de tempo.')
