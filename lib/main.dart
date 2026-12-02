@@ -48,7 +48,7 @@ class _ChemMasterAppState extends State<ChemMasterApp> {
     SharedPreferences.getInstance().then((prefs) {
       final saved = prefs.getString('chemmaster.language');
       if (mounted && (saved == 'pt' || saved == 'en')) {
-        setState(() => language = saved);
+        setState(() => language = saved!);
       }
     });
   }
