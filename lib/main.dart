@@ -346,6 +346,7 @@ class _AcademyScreenState extends State<AcademyScreen> {
         ),
         const SizedBox(height: 15),
         TextField(
+          key: const ValueKey('academy-search'),
           controller: _searchController,
           onChanged: (_) => setState(() {}),
           textInputAction: TextInputAction.search,
@@ -354,8 +355,7 @@ class _AcademyScreenState extends State<AcademyScreen> {
                 ? 'Search topics, formulas or explanations'
                 : 'Pesquisar temas, fórmulas ou explicações',
             prefixIcon: const Icon(Icons.search),
-            key: const ValueKey('academy-search'),
-          suffixIcon: _searchController.text.isEmpty
+            suffixIcon: _searchController.text.isEmpty
                 ? null
                 : IconButton(
                     tooltip: english ? 'Clear search' : 'Limpar pesquisa',
@@ -1849,11 +1849,6 @@ class SettingsScreen extends StatelessWidget {
               ?'The catalog, periodic table and core tools are available without internet.'
               :'O catálogo, a tabela periódica e as ferramentas essenciais funcionam sem Internet.'),
         ),
-        ListTile(
-          leading:const Icon(Icons.notifications_none,color:cyan),
-          title:Text(english?'Study reminders':'Lembretes de estudo'),
-          subtitle:Text(english?'Coming in a future update':'Disponíveis numa actualização futura'),
-        ),
       ]),
       _SettingsSection(title:english?'DATA & PRIVACY':'DADOS E PRIVACIDADE',children:[
         ListTile(
@@ -1908,10 +1903,17 @@ class SettingsScreen extends StatelessWidget {
         ),
         ListTile(
           leading:const Icon(Icons.public,color:cyan),
-          title:Text(english?'Made for Mozambique':'Desenvolvido para Moçambique'),
+          title:Text(english?'For learners and teachers worldwide':'Para estudantes e professores de todo o mundo'),
           subtitle:Text(english
-              ?'Built to grow with students and teachers everywhere.'
-              :'Com visão de expansão para estudantes e professores de todo o mundo.'),
+              ?'A topic-based chemistry toolkit. Its starter library includes examples from Mozambique and is not a complete national curriculum.'
+              :'Ferramentas de Química organizadas por temas. A biblioteca inicial inclui exemplos de Moçambique e não representa um currículo nacional completo.'),
+        ),
+        ListTile(
+          leading:const Icon(Icons.cast_for_education,color:cyan),
+          title:Text(english?'Teacher toolkit':'Ferramentas para professores'),
+          subtitle:Text(english?'Flexible lesson structure and classroom demonstrations':'Estrutura flexível de aulas e demonstrações em sala'),
+          trailing:const Icon(Icons.chevron_right),
+          onTap:()=>Navigator.push(context,neonRoute(const TeacherToolkitScreen())),
         ),
         ListTile(
           leading:const Icon(Icons.menu_book_outlined,color:cyan),
