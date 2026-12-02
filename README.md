@@ -12,8 +12,9 @@ The former generic tools list is organised as a Chemistry Lab, grouped by the ta
 
 - **Reactions & equations:** discover known products from selected reactants; build both sides of an equation; balance it; explore reaction types.
 - **Elements & atoms:** periodic table, atomic structure (Z, A, N, protons and electrons), and electron configuration.
-- **Calculations & solutions:** molar mass, amount of substance, molar concentration, density, mass percentage and dilution.
-- **Learn & practise:** searchable bilingual concept library, clear explanations, worked examples, glossary, nomenclature and topic-based exercises with feedback. Learners browse by subject, never by school-grade labels.
+- **Calculations & solutions:** a formula explorer with atom counts, molar mass and mass composition, plus calculators for amount of substance, molar concentration, density, mass percentage and dilution.
+- **Learn & practise:** searchable bilingual concept library, clear explanations, worked examples, glossary, nomenclature and topic-based exercises with feedback.
+- **Teacher support:** a bilingual toolkit with a flexible sample lesson structure, classroom discussion prompts and quick links to chemistry demonstrations. It is a teaching companion, not a certified curriculum or a replacement for professional judgement.
 
 ### Shared visual chemical catalogue
 
@@ -44,6 +45,10 @@ The learner selects reactants, taps **Discover products**, and receives a known 
 
 The separate equation builder allows the learner to choose the reactants and products from the catalogue, then balance the equation. It explains that balancing changes coefficients, not formula subscripts. A shared equation-analysis service checks and displays atom counts on both sides.
 
+### Formula explorer
+
+The Formula Explorer reuses the chemical formula parser to display the normalised formula, total atom count, number of distinct elements, calculated molar mass and each element's mass contribution and percentage. It supports element symbols, numeric subscripts and nested parentheses. Hydrates, explicit ionic charges and isotope notation are outside its current scope.
+
 ### Atomic learning tools
 
 - **Atomic structure:** selecting an element and entering an isotope mass number A calculates Z, N = A − Z, proton count and electron count for a neutral atom.
@@ -52,7 +57,7 @@ The separate equation builder allows the learner to choose the reactants and pro
 
 ### Languages and offline operation
 
-Portuguese and English are available from Settings. The selected language is saved locally. Menus, the chemical catalogue, curriculum lesson text, quiz questions and explanations, reaction explanations and key tool screens support both languages.
+Portuguese and English are available. On first launch, the app uses Portuguese when the device language is Portuguese and English as the fallback for other device languages. The user can change the language in Settings; that choice is saved locally and takes priority on later launches. The application interface and the starter learning content support these two languages only. The topic-based approach is intended for learners and teachers internationally, but this starter library is not a complete curriculum for every country.
 
 Core tools and content are stored in the application; they do not require a live connection. Progress is saved on the device using SharedPreferences. There is no account or cloud synchronisation in this version.
 
@@ -84,6 +89,9 @@ The current beta contains 85 introductory learning notes, 60 multiple-choice que
 - lib/data/chemical_catalog.dart — bilingual catalogue of elements and common substances.
 - lib/widgets/chemical_picker.dart — reusable visual selection panel.
 - lib/chemistry/formula_parser.dart — formula normalisation and atom counting.
+- lib/chemistry/formula_analyzer.dart — formula composition and molar-mass analysis.
+- lib/screens/formula_explorer_screen.dart — interactive formula explorer.
+- lib/screens/teacher_toolkit_screen.dart — bilingual teacher support and classroom planning prompts.
 - lib/chemistry/equation_balancer.dart — rational-arithmetic equation balancer.
 - lib/chemistry/equation_analysis.dart — reusable atom-conservation report.
 - lib/chemistry/reaction_predictor.dart — curated offline reaction library.
