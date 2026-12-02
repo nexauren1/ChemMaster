@@ -15,7 +15,13 @@ void main() {
 
     expect(find.text('Ferramentas para professores'), findsOneWidget);
     expect(find.text('Exemplo de aula de 50 minutos'), findsOneWidget);
-    expect(find.text('Construtor de equações'), findsOneWidget);
+    final equationTool = find.text('Construtor de equações');
+    await tester.scrollUntilVisible(
+      equationTool,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(equationTool, findsOneWidget);
   });
 
   testWidgets('teacher toolkit is translated into English', (tester) async {
@@ -30,6 +36,12 @@ void main() {
 
     expect(find.text('Teacher toolkit'), findsOneWidget);
     expect(find.text('A sample 50-minute lesson'), findsOneWidget);
-    expect(find.text('Formula explorer'), findsOneWidget);
+    final formulaTool = find.text('Formula explorer');
+    await tester.scrollUntilVisible(
+      formulaTool,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(formulaTool, findsOneWidget);
   });
 }
