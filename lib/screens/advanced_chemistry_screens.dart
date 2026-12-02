@@ -50,6 +50,131 @@ class _ProductDiscoveryScreenState extends State<ProductDiscoveryScreen> {
     });
   }
 
+  Future<void> _browseReactionLibrary() async {
+    final entries = ReactionPredictor.curatedReactantSets
+        .map((combination) => (
+              combination: combination,
+              prediction: ReactionPredictor.predict(combination)!,
+            ))
+        .toList()
+      ..sort((a, b) => localizedReactionText(a.prediction, _english)
+          .title
+          .compareTo(localizedReactionText(b.prediction, _english).title));
+
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        var query = '';
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            final visible = entries.where((entry) {
+              final text = localizedReactionText(entry.prediction, _english);
+              final haystack = [
+                text.title,
+                text.type,
+                entry.combination,
+                entry.prediction.equation,
+              ].join(' ').toLowerCase();
+              return haystack.contains(query.trim().toLowerCase());
+            }).toList();
+
+            return DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: .82,
+              minChildSize: .55,
+              maxChildSize: .95,
+              builder: (context, controller) => Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 4, 18, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _english ? 'Verified reaction library' : 'Biblioteca de reacções verificadas',
+                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          _english
+                              ? '${entries.length} curated combinations • choose a reaction to load its reactants'
+                              : '${entries.length} combinações seleccionadas • escolhe uma reacção para carregar os reagentes',
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        const SizedBox(height: 12),
+                        TextField(
+                          autofocus: false,
+                          onChanged: (value) => setSheetState(() => query = value),
+                          decoration: InputDecoration(
+                            hintText: _english
+                                ? 'Search by reaction, substance or formula'
+                                : 'Pesquisar por reacção, substância ou fórmula',
+                            prefixIcon: const Icon(Icons.search),
+                            suffixIcon: query.isEmpty
+                                ? null
+                                : IconButton(
+                                    onPressed: () => setSheetState(() => query = ''),
+                                    icon: const Icon(Icons.close),
+                                  ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: visible.isEmpty
+                        ? Center(
+                            child: Text(_english
+                                ? 'No reaction matches this search.'
+                                : 'Nenhuma reacção corresponde à pesquisa.'),
+                          )
+                        : ListView.separated(
+                            controller: controller,
+                            padding: const EdgeInsets.fromLTRB(14, 0, 14, 22),
+                            itemCount: visible.length,
+                            separatorBuilder: (_, __) => const SizedBox(height: 5),
+                            itemBuilder: (context, index) {
+                              final entry = visible[index];
+                              final text = localizedReactionText(entry.prediction, _english);
+                              return Card(
+                                child: ListTile(
+                                  onTap: () => Navigator.pop(sheetContext, entry.combination),
+                                  leading: CircleAvatar(
+                                    backgroundColor: _chemBlue.withValues(alpha: .12),
+                                    child: const Icon(Icons.science_outlined, color: _chemCyan),
+                                  ),
+                                  title: Text(text.title,
+                                      style: const TextStyle(fontWeight: FontWeight.w900)),
+                                  subtitle: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(prettyEquation(entry.prediction.equation),
+                                          style: const TextStyle(fontWeight: FontWeight.w800)),
+                                      Text(text.type, maxLines: 1, overflow: TextOverflow.ellipsis),
+                                    ],
+                                  ),
+                                  trailing: const Icon(Icons.add_circle_outline),
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+
+    if (!mounted || selected == null) return;
+    _loadExample(selected.split(' + '));
+    _discover();
+  }
+
   void _loadExample(List<String> formulas) {
     final items = formulas.map((formula) => chemicalCatalog.firstWhere(
       (item) => item.formula == formula,
@@ -221,6 +346,50 @@ class _ProductDiscoveryScreenState extends State<ProductDiscoveryScreen> {
               onPressed: () => _loadExample(['CO2', 'H2O']),
             ),
             ActionChip(
+              label: const Text('Na₂O + H₂O'),
+              onPressed: () => _loadExample(['Na2O', 'H2O']),
+            ),
+            ActionChip(
+              label: const Text('SO₃ + H₂O'),
+              onPressed: () => _loadExample(['SO3', 'H2O']),
+            ),
+            ActionChip(
+              label: const Text('N₂ + H₂'),
+              onPressed: () => _loadExample(['N2', 'H2']),
+            ),
+            ActionChip(
+              label: const Text('Cl₂ + H₂O'),
+              onPressed: () => _loadExample(['Cl2', 'H2O']),
+            ),
+            ActionChip(
+              label: const Text('HNO₃ + NaOH'),
+              onPressed: () => _loadExample(['HNO3', 'NaOH']),
+            ),
+            ActionChip(
+              label: const Text('AgNO₃ + NaCl'),
+              onPressed: () => _loadExample(['AgNO3', 'NaCl']),
+            ),
+            ActionChip(
+              label: const Text('BaCl₂ + Na₂SO₄'),
+              onPressed: () => _loadExample(['BaCl2', 'Na2SO4']),
+            ),
+            ActionChip(
+              label: const Text('Zn + HCl'),
+              onPressed: () => _loadExample(['Zn', 'HCl']),
+            ),
+            ActionChip(
+              label: const Text('SO₂ + O₂'),
+              onPressed: () => _loadExample(['SO2', 'O2']),
+            ),
+            ActionChip(
+              label: const Text('NO + O₂'),
+              onPressed: () => _loadExample(['NO', 'O2']),
+            ),
+            ActionChip(
+              label: const Text('Pb(NO₃)₂ + KI'),
+              onPressed: () => _loadExample(['Pb(NO3)2', 'KI']),
+            ),
+            ActionChip(
               label: const Text('HCl + KOH'),
               onPressed: () => _loadExample(['HCl', 'KOH']),
             ),
@@ -245,6 +414,15 @@ class _ProductDiscoveryScreenState extends State<ProductDiscoveryScreen> {
               onPressed: _showSoap,
             ),
           ],
+        ),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: _browseReactionLibrary,
+          icon: const Icon(Icons.library_books_outlined),
+          label: Text(_english
+              ? 'Browse all verified reactions'
+              : 'Explorar todas as reacções verificadas'),
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
         ),
         const SizedBox(height: 14),
         FilledButton.icon(

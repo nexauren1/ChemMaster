@@ -1,12 +1,12 @@
 name: Android build
 
 concurrency:
-  group: chemmaster-android-${{ github.ref }}
+  group: chemmaster-android-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:

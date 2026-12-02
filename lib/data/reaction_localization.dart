@@ -556,6 +556,168 @@ const Map<String, ReactionText> _englishReactions = {
     ],
     note:'R represents a variable fatty-acid chain, so this is a general equation rather than one formula for every oil. NaOH and KOH are corrosive. This is a conceptual explanation, not a soap-making recipe.',
   ),
+
+  'Cloro + água': ReactionText(
+    title:'Chlorine + water', type:'Disproportionation • halogen + water',
+    summary:'The reversible reaction of chlorine with water is represented by hydrochloric acid and hypochlorous acid formation.',
+    explanations:['Molecular chlorine reacts reversibly with water.','Some chlorine is reduced to chloride and some is oxidised to hypochlorous acid/hypochlorite.','The simplified overall equation is Cl₂ + H₂O ⇌ HCl + HClO.'],
+    note:'The composition of a chlorine solution depends on pH and conditions. Chlorine gas is toxic; this is a theoretical learning example.',
+  ),
+  'Cloro + hidróxido de sódio': ReactionText(
+    title:'Chlorine + sodium hydroxide', type:'Disproportionation • redox reaction',
+    summary:'Under suitable conditions, chloride and sodium hypochlorite are formed.',
+    explanations:['Chlorine undergoes oxidation and reduction at the same time.','Sodium forms salts with chloride and hypochlorite anions.','The balanced equation is Cl₂ + 2NaOH → NaCl + NaClO + H₂O.'],
+    note:'Products depend on temperature and base concentration. Never mix bleach with acids or other cleaning products.',
+  ),
+  'Oxidação do dióxido de enxofre': ReactionText(
+    title:'Oxidation of sulfur dioxide', type:'Synthesis • oxidation',
+    summary:'Sulfur dioxide can be oxidised to sulfur trioxide.',
+    explanations:['Sulfur changes from oxidation state +4 in SO₂ to +6 in SO₃.','Molecular oxygen acts as the oxidising agent.','The balanced equation is 2SO₂ + O₂ → 2SO₃.'],
+    note:'Industrial conversion is accelerated by a catalyst under controlled conditions. SO₂ and SO₃ are harmful gases.',
+  ),
+  'Formação do sulfureto de potássio': ReactionText(
+    title:'Formation of potassium sulfide', type:'Synthesis • metal + sulfur',
+    summary:'Potassium and sulfur form potassium sulfide.',
+    explanations:['Potassium forms K⁺ ions and sulfur forms S²⁻ in the compound.','Two K⁺ ions are needed to balance one S²⁻ ion.','Using molecular sulfur, the balanced equation is 16K + S₈ → 8K₂S.'],
+  ),
+  'Formação do sulfureto de zinco': ReactionText(
+    title:'Formation of zinc sulfide', type:'Synthesis • metal + sulfur',
+    summary:'Zinc and sulfur form zinc sulfide.',
+    explanations:['Zinc forms Zn²⁺ and sulfur forms S²⁻ in the compound.','The formula unit is ZnS.','Because elemental sulfur is represented by S₈, the balanced equation is 8Zn + S₈ → 8ZnS.'],
+  ),
+  'Neutralização: ácido sulfúrico + hidróxido de magnésio': ReactionText(
+    title:'Neutralisation: sulfuric acid + magnesium hydroxide', type:'Acid-base neutralisation',
+    summary:'Magnesium sulfate and water are formed.',
+    explanations:['Mg(OH)₂ contains two hydroxide groups.','H₂SO₄ supplies two protons to form water.','The balanced equation is H₂SO₄ + Mg(OH)₂ → MgSO₄ + 2H₂O.'],
+  ),
+  'Neutralização e precipitação: ácido sulfúrico + hidróxido de bário': ReactionText(
+    title:'Neutralisation and precipitation: sulfuric acid + barium hydroxide', type:'Neutralisation • precipitation',
+    summary:'Insoluble barium sulfate and water are formed.',
+    explanations:['H₂SO₄ supplies sulfate ions and Ba(OH)₂ supplies Ba²⁺.','Ba²⁺ and SO₄²⁻ form poorly soluble BaSO₄.','The balanced equation is H₂SO₄ + Ba(OH)₂ → BaSO₄↓ + 2H₂O.'],
+    note:'Soluble barium compounds can be toxic. This is a theoretical example, not an experimental instruction.',
+  ),
+  'Precipitação do sulfato de bário com ácido sulfúrico': ReactionText(
+    title:'Precipitation of barium sulfate with sulfuric acid', type:'Double displacement • precipitation',
+    summary:'Poorly soluble barium sulfate and hydrochloric acid are formed.',
+    explanations:['Ba²⁺ and SO₄²⁻ ions form the BaSO₄ precipitate.','H⁺ and Cl⁻ remain in solution as hydrochloric acid.','The balanced equation is H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl.'],
+    note:'Soluble barium salts are toxic; this is a conceptual precipitation example.',
+  ),
+  'Carbonato de potássio + ácido sulfúrico': ReactionText(
+    title:'Potassium carbonate + sulfuric acid', type:'Acid + carbonate',
+    summary:'Potassium sulfate, carbon dioxide and water are formed.',
+    explanations:['The carbonate reacts with acid protons, forming carbonic acid transiently.','Carbonic acid decomposes into carbon dioxide and water.','The balanced overall equation is K₂CO₃ + H₂SO₄ → K₂SO₄ + CO₂ + H₂O.'],
+  ),
+  'Sulfito de sódio + ácido sulfúrico': ReactionText(
+    title:'Sodium sulfite + sulfuric acid', type:'Acid + sulfite',
+    summary:'Sodium sulfate, sulfur dioxide and water are formed.',
+    explanations:['The sulfite ion is protonated by the acid.','Sulfur dioxide and water are formed; sodium remains associated with sulfate.','The balanced equation is Na₂SO₃ + H₂SO₄ → Na₂SO₄ + SO₂ + H₂O.'],
+    note:'SO₂ is a toxic and irritating gas. This representation is for learning only.',
+  ),
+  'Zinco + ácido sulfúrico diluído': ReactionText(
+    title:'Zinc + dilute sulfuric acid', type:'Single displacement',
+    summary:'Zinc sulfate and hydrogen are formed.',
+    explanations:['Zinc is more reactive than hydrogen and displaces it from dilute acid.','Zinc forms Zn²⁺ and combines with sulfate.','The balanced equation is Zn + H₂SO₄ → ZnSO₄ + H₂.'],
+    note:'Flammable hydrogen gas can be released. Metal-acid reactions should only be studied in a supervised laboratory.',
+  ),
+  'Neutralização: ácido nítrico + hidróxido de magnésio': ReactionText(
+    title:'Neutralisation: nitric acid + magnesium hydroxide', type:'Acid-base neutralisation',
+    summary:'Magnesium nitrate and water are formed.',
+    explanations:['Mg(OH)₂ has two hydroxide groups.','Two HNO₃ molecules are needed to neutralise them.','The balanced equation is 2HNO₃ + Mg(OH)₂ → Mg(NO₃)₂ + 2H₂O.'],
+  ),
+  'Ácido nítrico + óxido de cálcio': ReactionText(
+    title:'Nitric acid + calcium oxide', type:'Acid + basic oxide',
+    summary:'Calcium nitrate and water are formed.',
+    explanations:['CaO is a basic oxide.','The acid reacts with the oxide to form calcium nitrate and water.','The balanced equation is 2HNO₃ + CaO → Ca(NO₃)₂ + H₂O.'],
+  ),
+  'Ácido nítrico + óxido de alumínio': ReactionText(
+    title:'Nitric acid + aluminium oxide', type:'Acid + amphoteric oxide',
+    summary:'Aluminium nitrate and water are formed.',
+    explanations:['Al₂O₃ is an amphoteric oxide and can react with acids.','Aluminium forms Al³⁺ and nitrate is NO₃⁻.','The balanced equation is 6HNO₃ + Al₂O₃ → 2Al(NO₃)₃ + 3H₂O.'],
+  ),
+  'Neutralização: ácido nítrico + hidróxido de amónio': ReactionText(
+    title:'Neutralisation: nitric acid + ammonium hydroxide', type:'Acid-base neutralisation',
+    summary:'Ammonium nitrate and water are formed.',
+    explanations:['Nitric acid supplies H⁺ and ammonium hydroxide is used as a school-level representation of the aqueous base.','Ammonium and nitrate ions form ammonium nitrate.','The overall balanced equation is HNO₃ + NH₄OH → NH₄NO₃ + H₂O.'],
+  ),
+  'Formação do sulfato de amónio': ReactionText(
+    title:'Formation of ammonium sulfate', type:'Acid-base reaction',
+    summary:'Ammonia reacts with sulfuric acid to form ammonium sulfate.',
+    explanations:['Each NH₃ molecule accepts one proton to form NH₄⁺.','The SO₄²⁻ anion combines with two ammonium ions.','The balanced equation is 2NH₃ + H₂SO₄ → (NH₄)₂SO₄.'],
+  ),
+  'Oxidação do monóxido de nitrogénio': ReactionText(
+    title:'Oxidation of nitric oxide', type:'Oxidation',
+    summary:'Nitric oxide reacts with oxygen to form nitrogen dioxide.',
+    explanations:['Nitrogen changes from +2 in NO to +4 in NO₂.','Molecular oxygen acts as the oxidising agent.','The balanced equation is 2NO + O₂ → 2NO₂.'],
+  ),
+  'Dióxido de nitrogénio + água': ReactionText(
+    title:'Nitrogen dioxide + water', type:'Acidic oxide + water',
+    summary:'A simplified overall representation forms nitric acid and nitrous acid.',
+    explanations:['NO₂ is a nitrogen oxide that reacts with water.','The school-level model represents the formation of HNO₃ and HNO₂.','The balanced equation is 2NO₂ + H₂O → HNO₃ + HNO₂.'],
+    note:'Atmospheric NO₂ chemistry is more complex and depends on other species and conditions.',
+  ),
+  'Formação do cloreto de ferro (III)': ReactionText(
+    title:'Formation of iron(III) chloride', type:'Synthesis • metal + halogen',
+    summary:'Iron reacts with chlorine to form iron(III) chloride.',
+    explanations:['In this example, iron is oxidised to Fe³⁺.','Molecular chlorine is reduced to Cl⁻.','The balanced equation is 2Fe + 3Cl₂ → 2FeCl₃.'],
+    note:'Chlorine is toxic and the reaction is highly energetic; theoretical example only.',
+  ),
+  'Precipitação do brometo de prata': ReactionText(
+    title:'Precipitation of silver bromide', type:'Double displacement • precipitation',
+    summary:'A pale cream precipitate of silver bromide and potassium nitrate are formed.',
+    explanations:['Ag⁺ combines with Br⁻ to form poorly soluble AgBr.','K⁺ and NO₃⁻ remain in solution as KNO₃.','The equation is balanced with coefficients of 1.'],
+  ),
+  'Precipitação do iodeto de prata': ReactionText(
+    title:'Precipitation of silver iodide', type:'Double displacement • precipitation',
+    summary:'A yellow precipitate of silver iodide and potassium nitrate are formed.',
+    explanations:['Ag⁺ combines with I⁻ to form very poorly soluble AgI.','K⁺ and NO₃⁻ remain in solution.','The equation is balanced with coefficients of 1.'],
+  ),
+  'Óxido de sódio + dióxido de carbono': ReactionText(
+    title:'Sodium oxide + carbon dioxide', type:'Basic oxide + acidic oxide',
+    summary:'Sodium carbonate is formed.',
+    explanations:['Na₂O is a basic oxide and CO₂ is an acidic oxide.','The oxides combine to form sodium carbonate.','Na₂O + CO₂ → Na₂CO₃ conserves all atoms.'],
+  ),
+  'Óxido de cálcio + dióxido de carbono': ReactionText(
+    title:'Calcium oxide + carbon dioxide', type:'Basic oxide + acidic oxide',
+    summary:'Calcium carbonate is formed.',
+    explanations:['CaO is a basic oxide and CO₂ is an acidic oxide.','The oxides combine to form calcium carbonate.','CaO + CO₂ → CaCO₃ is balanced.'],
+  ),
+  'Óxido de sódio + ácido clorídrico': ReactionText(
+    title:'Sodium oxide + hydrochloric acid', type:'Acid + basic oxide',
+    summary:'Sodium chloride and water are formed.',
+    explanations:['Na₂O is a basic oxide.','The acid neutralises the oxide, forming salt and water.','The balanced equation is Na₂O + 2HCl → 2NaCl + H₂O.'],
+  ),
+  'Óxido de magnésio + ácido clorídrico': ReactionText(
+    title:'Magnesium oxide + hydrochloric acid', type:'Acid + basic oxide',
+    summary:'Magnesium chloride and water are formed.',
+    explanations:['MgO is a basic oxide.','Hydrochloric acid reacts with the oxide to form salt and water.','The balanced equation is MgO + 2HCl → MgCl₂ + H₂O.'],
+  ),
+  'Ácido clorídrico + óxido de cálcio': ReactionText(
+    title:'Hydrochloric acid + calcium oxide', type:'Acid + basic oxide',
+    summary:'Calcium chloride and water are formed.',
+    explanations:['CaO reacts with acid and neutralises its basic character.','Calcium forms CaCl₂ and H⁺ combines with O²⁻ to form water.','The balanced equation is CaO + 2HCl → CaCl₂ + H₂O.'],
+  ),
+  'Precipitação do hidróxido de ferro (II)': ReactionText(
+    title:'Precipitation of iron(II) hydroxide', type:'Double displacement • precipitation',
+    summary:'Poorly soluble iron(II) hydroxide and sodium chloride are formed.',
+    explanations:['Fe²⁺ combines with two OH⁻ ions to form Fe(OH)₂.','Na⁺ and Cl⁻ remain in solution as sodium chloride.','The balanced equation is FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl.'],
+  ),
+  'Precipitação do hidróxido de cobre (II)': ReactionText(
+    title:'Precipitation of copper(II) hydroxide', type:'Double displacement • precipitation',
+    summary:'A blue precipitate of copper(II) hydroxide and sodium sulfate are formed.',
+    explanations:['Cu²⁺ combines with two OH⁻ ions to form Cu(OH)₂.','Na⁺ and SO₄²⁻ form Na₂SO₄ in solution.','The balanced equation is CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄.'],
+  ),
+  'Precipitação do iodeto de chumbo (II)': ReactionText(
+    title:'Precipitation of lead(II) iodide', type:'Double displacement • precipitation',
+    summary:'A yellow precipitate of lead(II) iodide and potassium nitrate are formed.',
+    explanations:['Pb²⁺ combines with two I⁻ ions to form PbI₂.','K⁺ and NO₃⁻ remain in solution.','The balanced equation is Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃.'],
+    note:'Lead compounds are toxic. The example is theoretical only.',
+  ),
+  'Precipitação do sulfato de chumbo (II)': ReactionText(
+    title:'Precipitation of lead(II) sulfate', type:'Double displacement • precipitation',
+    summary:'Poorly soluble lead(II) sulfate and sodium nitrate are formed.',
+    explanations:['Pb²⁺ combines with SO₄²⁻ to form poorly soluble PbSO₄.','Sodium and nitrate remain in solution.','The balanced equation is Pb(NO₃)₂ + Na₂SO₄ → PbSO₄↓ + 2NaNO₃.'],
+    note:'Lead compounds are toxic. The example is theoretical only.',
+  ),
 };
 
 ReactionText localizedReactionText(ReactionPrediction prediction, bool english) {
