@@ -8,6 +8,8 @@ import 'screens/glossary_screen.dart';
 import 'screens/sources_screen.dart';
 import 'screens/advanced_chemistry_screens.dart';
 import 'screens/isotope_explorer_screen.dart';
+import 'screens/formula_explorer_screen.dart';
+import 'screens/teacher_toolkit_screen.dart';
 import 'chemistry/formula_parser.dart';
 import 'data/curriculum.dart';
 import 'data/chemical_catalog.dart';
@@ -36,13 +38,15 @@ class ChemMasterApp extends StatefulWidget {
 }
 class _ChemMasterAppState extends State<ChemMasterApp> {
   bool dark=true;
-  String language='pt';
+  late String language;
 
   @override
   void initState() {
     super.initState();
+    final deviceLanguage = WidgetsBinding.instance.platformDispatcher.locale.languageCode.toLowerCase();
+    language = deviceLanguage == 'pt' ? 'pt' : 'en';
     SharedPreferences.getInstance().then((prefs) {
-      final saved = prefs.getString('chemmaster.language') ?? 'pt';
+      final saved = prefs.getString('chemmaster.language');
       if (mounted && (saved == 'pt' || saved == 'en')) {
         setState(() => language = saved);
       }
@@ -142,8 +146,8 @@ class HomeScreen extends StatelessWidget {
           Text(english?'Chemistry, made clearer.':'Química, com mais clareza.',style:const TextStyle(fontSize:23,fontWeight:FontWeight.bold)),
           const SizedBox(height:8),
           Text(english
-            ?'Explore chemistry concepts, test ideas and understand why reactions work. Learn globally, with local examples from Mozambique.'
-            :'Explora conceitos de Química, testa ideias e compreende as reacções. Aprende para o mundo, com exemplos locais de Moçambique.'),
+            ?'A chemistry learning and problem-solving toolkit for students, teachers and curious minds worldwide.'
+            :'Um conjunto de ferramentas para aprender e resolver problemas de Química, destinado a estudantes, professores e curiosos de todo o mundo.'),
           const SizedBox(height:12),
           Row(children:[
             const Icon(Icons.offline_bolt,color:Colors.amber),
@@ -168,6 +172,8 @@ class HomeScreen extends StatelessWidget {
           _HomeCard(icon:Icons.hub,title:english?'Atomic structure':'Estrutura atómica',detail:english?'Calculate Z, A and N':'Calcular Z, A e N',onTap:()=>Navigator.push(context,neonRoute(const AtomicStructureScreen()))),
           _HomeCard(icon:Icons.electric_bolt,title:english?'Electron configuration':'Distribuição electrónica',detail:english?'Shells and subshells':'Camadas e subníveis',onTap:()=>Navigator.push(context,neonRoute(const ElectronDistributionScreen()))),
           _HomeCard(icon:Icons.bubble_chart,title:english?'Explore isotopes':'Explorar isótopos',detail:english?'Protons, neutrons and mass number':'Protões, neutrões e número de massa',onTap:()=>Navigator.push(context,neonRoute(const IsotopeExplorerScreen()))),
+          _HomeCard(icon:Icons.functions,title:english?'Explore formulas':'Explorar fórmulas',detail:english?'Atoms, molar mass and composition':'Átomos, massa molar e composição',onTap:()=>Navigator.push(context,neonRoute(const FormulaExplorerScreen()))),
+          _HomeCard(icon:Icons.cast_for_education,title:english?'Teacher toolkit':'Ferramentas para professores',detail:english?'Classroom support':'Apoio para as aulas',onTap:()=>Navigator.push(context,neonRoute(const TeacherToolkitScreen()))),
         ],
       ),
       const SizedBox(height:12),
@@ -348,7 +354,8 @@ class _AcademyScreenState extends State<AcademyScreen> {
                 ? 'Search topics, formulas or explanations'
                 : 'Pesquisar temas, fórmulas ou explicações',
             prefixIcon: const Icon(Icons.search),
-            suffixIcon: _searchController.text.isEmpty
+            key: const ValueKey('academy-search'),
+          suffixIcon: _searchController.text.isEmpty
                 ? null
                 : IconButton(
                     tooltip: english ? 'Clear search' : 'Limpar pesquisa',
@@ -601,7 +608,14 @@ class ToolsScreen extends StatelessWidget {
       _LabSection(
         title:english?'CALCULATIONS & SOLUTIONS':'CÁLCULOS E SOLUÇÕES',
         children:[
+          _ToolTile(english?'Formula explorer':'Explorador de fórmulas',english?'Atom counts, molar mass and mass composition':'Contagem de átomos, massa molar e composição em massa',Icons.functions,const FormulaExplorerScreen()),
           _ToolTile(english?'Chemistry calculators':'Calculadoras químicas',english?'Molar mass, moles, concentration, density and dilution':'Massa molar, mol, concentração, densidade e diluição',Icons.calculate,const CalculatorsScreen()),
+        ],
+      ),
+      _LabSection(
+        title:english?'TEACHING SUPPORT':'APOIO AO ENSINO',
+        children:[
+          _ToolTile(english?'Teacher toolkit':'Ferramentas para professores',english?'Lesson structure, classroom prompts and chemistry demonstrations':'Estrutura de aula, perguntas e demonstrações de Química',Icons.cast_for_education,const TeacherToolkitScreen()),
         ],
       ),
       _LabSection(
@@ -643,11 +657,33 @@ class BalanceScreen extends StatelessWidget {
   Widget build(BuildContext context) => const EquationBuilderScreen();
 }
 
-class CalculatorsScreen extends StatefulWidget {const CalculatorsScreen({super.key});@override State<CalculatorsScreen> createState()=>_CalculatorsScreenState();}
-class _CalculatorsScreenState extends State<CalculatorsScreen>{
-  final formula=TextEditingController(text:'H2SO4'),mass=TextEditingController(text:'10'),molar=TextEditingController(text:'98.08'),moles=TextEditingController(text:'0.5'),volume=TextEditingController(text:'2'),densityMass=TextEditingController(text:'20'),densityVolume=TextEditingController(text:'5'),solute=TextEditingController(text:'10'),solution=TextEditingController(text:'100'),c1=TextEditingController(text:'2'),v1=TextEditingController(text:'50'),v2=TextEditingController(text:'100');
-  String r0='—',r1='—',r2='—',r3='—',r4='—',r5='—';
+class CalculatorsScreen extends StatefulWidget {
+  const CalculatorsScreen({super.key});
+
+  @override
+  State<CalculatorsScreen> createState() => _CalculatorsScreenState();
+}
+
+class _CalculatorsScreenState extends State<CalculatorsScreen> {
+  final formula = TextEditingController(text: 'H2SO4');
+  final mass = TextEditingController(text: '10');
+  final molar = TextEditingController(text: '98.08');
+  final moles = TextEditingController(text: '0.5');
+  final volume = TextEditingController(text: '2');
+  final densityMass = TextEditingController(text: '20');
+  final densityVolume = TextEditingController(text: '5');
+  final solute = TextEditingController(text: '10');
+  final solution = TextEditingController(text: '100');
+  final c1 = TextEditingController(text: '2');
+  final v1 = TextEditingController(text: '50');
+  final v2 = TextEditingController(text: '100');
+
+  String r0 = '—', r1 = '—', r2 = '—', r3 = '—', r4 = '—', r5 = '—';
   bool get _english => isEnglish(context);
+
+  static final weights = {
+    for (final element in periodicElements) element.symbol: element.atomicMass,
+  };
 
   Future<void> _selectFormula() async {
     final item = await ChemicalPicker.show(
@@ -660,64 +696,300 @@ class _CalculatorsScreenState extends State<CalculatorsScreen>{
   }
 
   Widget _formulaSelector() => OutlinedButton.icon(
-    onPressed: _selectFormula,
-    icon: const Icon(Icons.search),
-    label: Text(
-      (_english ? 'Choose formula: ' : 'Escolher fórmula: ') + prettyFormula(formula.text),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-    ),
-    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-  );
-  static final weights={for(final e in periodicElements)e.symbol:e.atomicMass};
-  void safe(void Function() fn){try{setState(fn);}catch(e){ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(_english?'Check the values and selected formula, then try again.':e.toString())));}}
-  void calcMass(){
-    safe(() {
-      final atoms=FormulaParser.parse(formula.text);
-      final total=atoms.entries.fold<double>(0.0,(sum,entry) {
-        final atomicMass=weights[entry.key];
-        if(atomicMass==null)throw FormatException((_english?'Atomic mass unavailable: ':'Massa atómica não disponível: ')+entry.key);
-        return (sum+atomicMass*entry.value).toDouble();
-      });
-      r0='${total.toStringAsFixed(3)} g/mol';
+        onPressed: _selectFormula,
+        icon: const Icon(Icons.search),
+        label: Text(
+          (_english ? 'Choose formula: ' : 'Escolher fórmula: ') + prettyFormula(formula.text),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+      );
+
+  void _showError(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  void _runCalculation(void Function() calculation) {
+    try {
+      calculation();
+      setState(() {});
+    } on FormatException catch (error) {
+      _showError(error.message.toString());
+    } catch (_) {
+      _showError(_english
+          ? 'Check the entered values and try again.'
+          : 'Verifica os valores introduzidos e tenta novamente.');
+    }
+  }
+
+  double _value(TextEditingController controller) {
+    final parsed = double.tryParse(controller.text.trim().replaceAll(',', '.'));
+    if (parsed == null || !parsed.isFinite) {
+      throw FormatException(_english
+          ? 'Enter a valid number in every field.'
+          : 'Introduz um número válido em todos os campos.');
+    }
+    return parsed;
+  }
+
+  void _calculateMolarMass() {
+    _runCalculation(() {
+      late final Map<String, int> atoms;
+      try {
+        atoms = FormulaParser.parse(formula.text);
+      } catch (_) {
+        throw FormatException(_english
+            ? 'Check the chemical formula and try again.'
+            : 'Verifica a fórmula química e tenta novamente.');
+      }
+      var total = 0.0;
+      for (final entry in atoms.entries) {
+        final atomicMass = weights[entry.key];
+        if (atomicMass == null) {
+          throw FormatException((_english ? 'Atomic mass unavailable for ' : 'Massa atómica não disponível para ') + entry.key + '.');
+        }
+        total += atomicMass * entry.value;
+      }
+      r0 = total.toStringAsFixed(3) + ' g/mol';
     });
   }
-  double val(TextEditingController c)=>double.parse(c.text.replaceAll(',','.'));
-  void calcMol()=>safe((){final m=val(mass),mm=val(molar);if(m<0||mm<=0)throw FormatException('A massa deve ser não negativa e a massa molar positiva.');r1=(m/mm).toStringAsFixed(4)+' mol';});
-  void calcConc()=>safe((){final n=val(moles),v=val(volume);if(n<0||v<=0)throw FormatException('A quantidade deve ser não negativa e o volume positivo.');r2=(n/v).toStringAsFixed(4)+' mol/L';});
-  void calcDensity()=>safe((){final m=val(densityMass),v=val(densityVolume);if(m<0||v<=0)throw FormatException('A massa deve ser não negativa e o volume positivo.');r3=(m/v).toStringAsFixed(4)+' g/mL';});
-  void calcPercent()=>safe((){final m=val(solute),total=val(solution);if(m<0||total<=0||m>total)throw FormatException('A massa do soluto deve estar entre zero e a massa total da solução.');r4=(m/total*100).toStringAsFixed(2)+' % m/m';});
-  void calcDilution()=>safe((){final initial=val(c1),initialVolume=val(v1),finalVolume=val(v2);if(initial<0||initialVolume<=0||finalVolume<=0||finalVolume<initialVolume)throw FormatException('Verifica as concentrações e os volumes. O volume final deve ser maior ou igual ao inicial.');r5=(initial*initialVolume/finalVolume).toStringAsFixed(4)+' mol/L';});
-  InputDecoration dec(String s)=>InputDecoration(labelText:s,border:const OutlineInputBorder());
-  Widget field(TextEditingController c,String label)=>TextField(controller:c,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:dec(label));
-  Widget panel(String title,String formulaText,List<Widget> children)=>ListView(padding:const EdgeInsets.all(16),children:[Text(title,style:const TextStyle(fontSize:18,fontWeight:FontWeight.bold)),Text(formulaText,style:const TextStyle(color:cyan)),const SizedBox(height:12),...children]);
-  Widget result(String s)=>Card(child:Padding(padding:const EdgeInsets.all(16),child:Text(s,style:const TextStyle(fontSize:23,fontWeight:FontWeight.bold,color:cyan))));
+
+  void _calculateAmount() {
+    _runCalculation(() {
+      final sampleMass = _value(mass);
+      final molarMass = _value(molar);
+      if (sampleMass < 0 || molarMass <= 0) {
+        throw FormatException(_english
+            ? 'Mass must be zero or greater and molar mass must be positive.'
+            : 'A massa deve ser não negativa e a massa molar deve ser positiva.');
+      }
+      r1 = (sampleMass / molarMass).toStringAsFixed(4) + ' mol';
+    });
+  }
+
+  void _calculateConcentration() {
+    _runCalculation(() {
+      final amount = _value(moles);
+      final solutionVolume = _value(volume);
+      if (amount < 0 || solutionVolume <= 0) {
+        throw FormatException(_english
+            ? 'Amount must be zero or greater and volume must be positive.'
+            : 'A quantidade deve ser não negativa e o volume deve ser positivo.');
+      }
+      r2 = (amount / solutionVolume).toStringAsFixed(4) + ' mol/L';
+    });
+  }
+
+  void _calculateDensity() {
+    _runCalculation(() {
+      final sampleMass = _value(densityMass);
+      final sampleVolume = _value(densityVolume);
+      if (sampleMass < 0 || sampleVolume <= 0) {
+        throw FormatException(_english
+            ? 'Mass must be zero or greater and volume must be positive.'
+            : 'A massa deve ser não negativa e o volume deve ser positivo.');
+      }
+      r3 = (sampleMass / sampleVolume).toStringAsFixed(4) + ' g/mL';
+    });
+  }
+
+  void _calculateMassPercentage() {
+    _runCalculation(() {
+      final soluteMass = _value(solute);
+      final solutionMass = _value(solution);
+      if (soluteMass < 0 || solutionMass <= 0 || soluteMass > solutionMass) {
+        throw FormatException(_english
+            ? 'Solute mass must be between zero and the total solution mass.'
+            : 'A massa do soluto deve estar entre zero e a massa total da solução.');
+      }
+      r4 = (soluteMass / solutionMass * 100).toStringAsFixed(2) + ' % m/m';
+    });
+  }
+
+  void _calculateDilution() {
+    _runCalculation(() {
+      final initialConcentration = _value(c1);
+      final initialVolume = _value(v1);
+      final finalVolume = _value(v2);
+      if (initialConcentration < 0 || initialVolume <= 0 || finalVolume < initialVolume) {
+        throw FormatException(_english
+            ? 'Use a non-negative initial concentration and a final volume greater than or equal to the initial volume.'
+            : 'Usa uma concentração inicial não negativa e um volume final maior ou igual ao volume inicial.');
+      }
+      r5 = (initialConcentration * initialVolume / finalVolume).toStringAsFixed(4) + ' mol/L';
+    });
+  }
+
+  InputDecoration _decoration(String label) =>
+      InputDecoration(labelText: label, border: const OutlineInputBorder());
+
+  Widget _field(TextEditingController controller, String label) => TextField(
+        controller: controller,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        decoration: _decoration(label),
+      );
+
+  Widget _panel(
+    String title,
+    String formulaText,
+    String explanation,
+    List<Widget> children,
+  ) =>
+      ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 6),
+          Container(
+            padding: const EdgeInsets.all(13),
+            decoration: BoxDecoration(
+              color: cyan.withValues(alpha: .09),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: cyan.withValues(alpha: .2)),
+            ),
+            child: SelectableText(
+              formulaText,
+              style: const TextStyle(color: cyan, fontSize: 17, fontWeight: FontWeight.w900),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(13),
+              child: Text(explanation, style: const TextStyle(height: 1.5)),
+            ),
+          ),
+          const SizedBox(height: 10),
+          ...children,
+        ],
+      );
+
+  Widget _result(String value) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(value, style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold, color: cyan)),
+        ),
+      );
+
   @override
   void dispose() {
     for (final controller in [
-      formula,mass,molar,moles,volume,densityMass,densityVolume,
-      solute,solution,c1,v1,v2,
+      formula, mass, molar, moles, volume, densityMass, densityVolume,
+      solute, solution, c1, v1, v2,
     ]) {
       controller.dispose();
     }
     super.dispose();
   }
 
-  @override Widget build(BuildContext context)=>DefaultTabController(length:6,child:Scaffold(appBar:AppBar(title:Text(_english?'Chemistry calculators':'Calculadoras químicas'),bottom:TabBar(isScrollable:true,tabs:[
-    Tab(text:_english?'Molar mass':'Massa molar'),
-    const Tab(text:'Mol'),
-    Tab(text:_english?'Concentration':'Concentração'),
-    Tab(text:_english?'Density':'Densidade'),
-    Tab(text:_english?'Percentage':'Percentagem'),
-    Tab(text:_english?'Dilution':'Diluição')
-  ])),body:TabBarView(children:[
-    panel(_english?'Molar mass':'Massa molar','M = Σ atomic masses', [_formulaSelector(),FilledButton(onPressed:calcMass,child:Text(_english?'Calculate':'Calcular')),result(r0)]),
-    panel(_english?'Amount of substance':'Quantidade de matéria','n = m / M', [field(mass,_english?'Mass (g)':'Massa (g)'),field(molar,_english?'Molar mass (g/mol)':'Massa molar (g/mol)'),FilledButton(onPressed:calcMol,child:Text(_english?'Calculate':'Calcular')),result(r1)]),
-    panel(_english?'Molar concentration':'Concentração molar','C = n / V', [field(moles,_english?'Amount (mol)':'Quantidade (mol)'),field(volume,_english?'Volume (L)':'Volume (L)'),FilledButton(onPressed:calcConc,child:Text(_english?'Calculate':'Calcular')),result(r2)]),
-    panel(_english?'Density':'Densidade','d = m / V', [field(densityMass,_english?'Mass (g)':'Massa (g)'),field(densityVolume,_english?'Volume (mL)':'Volume (mL)'),FilledButton(onPressed:calcDensity,child:Text(_english?'Calculate':'Calcular')),result(r3)]),
-    panel(_english?'Mass percentage concentration':'Concentração percentual em massa','% m/m = solute mass / solution mass × 100', [field(solute,_english?'Solute mass (g)':'Massa do soluto (g)'),field(solution,_english?'Solution mass (g)':'Massa da solução (g)'),FilledButton(onPressed:calcPercent,child:Text(_english?'Calculate':'Calcular')),result(r4)]),
-    panel(_english?'Dilution':'Diluição','C1 × V1 = C2 × V2', [field(c1,_english?'Initial concentration (mol/L)':'Concentração inicial (mol/L)'),field(v1,_english?'Initial volume (mL)':'Volume inicial (mL)'),field(v2,_english?'Final volume (mL)':'Volume final (mL)'),FilledButton(onPressed:calcDilution,child:Text(_english?'Calculate final concentration':'Calcular concentração final')),result(r5)])
-  ])));
+  @override
+  Widget build(BuildContext context) {
+    final english = _english;
+    return DefaultTabController(
+      length: 6,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(english ? 'Chemistry calculators' : 'Calculadoras químicas'),
+          bottom: TabBar(
+            isScrollable: true,
+            tabs: [
+              Tab(text: english ? 'Molar mass' : 'Massa molar'),
+              Tab(text: english ? 'Amount' : 'Quantidade'),
+              Tab(text: english ? 'Concentration' : 'Concentração'),
+              Tab(text: english ? 'Density' : 'Densidade'),
+              Tab(text: english ? 'Percentage' : 'Percentagem'),
+              Tab(text: english ? 'Dilution' : 'Diluição'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            _panel(
+              english ? 'Molar mass' : 'Massa molar',
+              'M = Σ (atomic mass × atom count)',
+              english
+                  ? 'Choose or enter a chemical formula. Multiply the atomic mass of each element by the number of its atoms, then add the contributions. The result is expressed in g/mol.'
+                  : 'Escolhe ou introduz uma fórmula química. Multiplica a massa atómica de cada elemento pelo número de átomos e soma as contribuições. O resultado é apresentado em g/mol.',
+              [
+                _formulaSelector(),
+                FilledButton(onPressed: _calculateMolarMass, child: Text(english ? 'Calculate' : 'Calcular')),
+                _result(r0),
+              ],
+            ),
+            _panel(
+              english ? 'Amount of substance' : 'Quantidade de matéria',
+              'n = m / M',
+              english
+                  ? 'Divide the sample mass m, in grams, by the molar mass M, in g/mol. The result n is the amount of substance in moles.'
+                  : 'Divide a massa da amostra m, em gramas, pela massa molar M, em g/mol. O resultado n é a quantidade de matéria em mol.',
+              [
+                _field(mass, english ? 'Mass (g)' : 'Massa (g)'),
+                _field(molar, english ? 'Molar mass (g/mol)' : 'Massa molar (g/mol)'),
+                FilledButton(onPressed: _calculateAmount, child: Text(english ? 'Calculate' : 'Calcular')),
+                _result(r1),
+              ],
+            ),
+            _panel(
+              english ? 'Molar concentration' : 'Concentração molar',
+              'C = n / V',
+              english
+                  ? 'Divide the amount of solute n, in moles, by the final solution volume V, in litres. The result is mol/L.'
+                  : 'Divide a quantidade de soluto n, em mol, pelo volume final da solução V, em litros. O resultado é mol/L.',
+              [
+                _field(moles, english ? 'Amount (mol)' : 'Quantidade (mol)'),
+                _field(volume, english ? 'Volume (L)' : 'Volume (L)'),
+                FilledButton(onPressed: _calculateConcentration, child: Text(english ? 'Calculate' : 'Calcular')),
+                _result(r2),
+              ],
+            ),
+            _panel(
+              english ? 'Density' : 'Densidade',
+              'd = m / V',
+              english
+                  ? 'Divide the sample mass m by its volume V. With grams and millilitres, the result is g/mL.'
+                  : 'Divide a massa da amostra m pelo seu volume V. Usando gramas e mililitros, o resultado é g/mL.',
+              [
+                _field(densityMass, english ? 'Mass (g)' : 'Massa (g)'),
+                _field(densityVolume, english ? 'Volume (mL)' : 'Volume (mL)'),
+                FilledButton(onPressed: _calculateDensity, child: Text(english ? 'Calculate' : 'Calcular')),
+                _result(r3),
+              ],
+            ),
+            _panel(
+              english ? 'Mass percentage concentration' : 'Concentração percentual em massa',
+              '% m/m = (solute mass / solution mass) × 100',
+              english
+                  ? 'Divide the solute mass by the total solution mass, then multiply by 100. Both masses must use the same unit.'
+                  : 'Divide a massa do soluto pela massa total da solução e multiplica por 100. As duas massas devem usar a mesma unidade.',
+              [
+                _field(solute, english ? 'Solute mass (g)' : 'Massa do soluto (g)'),
+                _field(solution, english ? 'Solution mass (g)' : 'Massa da solução (g)'),
+                FilledButton(onPressed: _calculateMassPercentage, child: Text(english ? 'Calculate' : 'Calcular')),
+                _result(r4),
+              ],
+            ),
+            _panel(
+              english ? 'Dilution' : 'Diluição',
+              'C₁ × V₁ = C₂ × V₂',
+              english
+                  ? 'For a dilution of the same solute, the amount of solute stays constant. Multiply the initial concentration by the initial volume, then divide by the final volume.'
+                  : 'Numa diluição do mesmo soluto, a quantidade de soluto mantém-se. Multiplica a concentração inicial pelo volume inicial e divide pelo volume final.',
+              [
+                _field(c1, english ? 'Initial concentration (mol/L)' : 'Concentração inicial (mol/L)'),
+                _field(v1, english ? 'Initial volume (mL)' : 'Volume inicial (mL)'),
+                _field(v2, english ? 'Final volume (mL)' : 'Volume final (mL)'),
+                FilledButton(onPressed: _calculateDilution, child: Text(english ? 'Calculate final concentration' : 'Calcular concentração final')),
+                _result(r5),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class PeriodicScreen extends StatefulWidget {
