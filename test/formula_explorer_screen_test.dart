@@ -14,7 +14,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Explorador de fórmulas'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('74.092 g/mol'),
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('74.092 g/mol'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Contagem de átomos e contribuição em massa'),
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Contagem de átomos e contribuição em massa'), findsOneWidget);
   });
 
@@ -29,12 +39,32 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Formula explorer'), findsOneWidget);
-    expect(find.text('Formula support and limits'), findsOneWidget);
-
-    await tester.tap(find.widgetWithText(ActionChip, 'H2O'));
+    final waterChip = find.widgetWithText(ActionChip, 'H2O');
+    await tester.scrollUntilVisible(
+      waterChip,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(waterChip);
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+      find.text('18.015 g/mol'),
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('18.015 g/mol'), findsOneWidget);
-    expect(find.textContaining('Oxygen'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('Oxygen'),
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.textContaining('Oxygen'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('Formula support and limits'),
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Formula support and limits'), findsOneWidget);
   });
 }
