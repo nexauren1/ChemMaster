@@ -14,7 +14,7 @@ void main() {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: [Locale('pt'), Locale('en')],
-        home: AcademyScreen(),
+        home: Scaffold(body: AcademyScreen()),
       ),
     );
     await tester.pumpAndSettle();
