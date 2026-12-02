@@ -23,9 +23,15 @@ void main() {
     expect(find.text('9.ª classe'), findsNothing);
     expect(find.text('10.ª classe'), findsNothing);
     expect(find.text('Todas as classes'), findsNothing);
-    expect(find.byType(TextField), findsOneWidget);
+    final searchField = find.byKey(const ValueKey('academy-search'));
+    await tester.scrollUntilVisible(
+      searchField,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(searchField, findsOneWidget);
 
-    await tester.enterText(find.byType(TextField), 'isotopos');
+    await tester.enterText(searchField, 'isotopos');
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Isótopos'), findsWidgets);
