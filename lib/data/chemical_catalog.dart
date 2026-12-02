@@ -100,7 +100,7 @@ final List<ChemicalSpecies> periodicSpecies = periodicElements.map((element) {
     namePt: element.name,
     nameEn: elementEnglishNames[element.symbol] ?? element.symbol,
     detailPt: 'Elemento químico • ' + element.category,
-    detailEn: 'Chemical element • ' + element.category,
+    detailEn: 'Chemical element • ' + categoryName(_elementGroup(element.category), true),
     group: _elementGroup(element.category),
     isElement: true,
     elementSymbol: element.symbol,
